@@ -143,17 +143,6 @@ button.chip .ct{font-family:var(--mono);font-weight:500;font-size:11.5px;opacity
 .filter-g{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .filter-g .fl{font-size:12px;font-weight:600;color:var(--muted);min-width:64px;text-transform:uppercase;letter-spacing:.04em}
 .fine{font-size:12.5px;color:var(--muted);line-height:1.45}
-.thumb-well{position:relative;background:var(--raised);border-radius:var(--r-control);display:grid;place-items:stretch center;height:220px;padding:36px 0 10px;overflow:hidden}
-.thumb-screen{grid-template-columns:minmax(0,1fr);height:100%;aspect-ratio:9/16;background:var(--surface);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-rows:auto 1fr auto;padding:8px 6px;text-align:center;min-width:0;overflow:hidden}
-.thumb-screen .tf{font:500 11px/1.2 var(--mono);color:var(--muted);overflow-wrap:normal;word-break:normal}
-.thumb-screen .tf.prose{font:600 11px/1.2 var(--font)}
-.thumb-screen .tl{font:800 14px/1.15 var(--head);letter-spacing:-.01em;align-self:center;overflow-wrap:normal;word-break:normal;hyphens:manual;padding:0 2px}
-.thumb-screen .tc{font-size:11px;overflow-wrap:normal;line-height:1.2;color:var(--muted);font-weight:600}
-.thumb-well.lg{width:132px;height:216px;flex:none}
-.thumb-well .chip{position:absolute;left:8px;top:8px;z-index:1;box-shadow:0 0 0 1px var(--surface)}
-.thumb-well.sm{height:84px;width:48px;flex:none;padding:6px 0}
-.thumb-well.sm .thumb-screen{padding:3px 2px}
-.thumb-well.sm .tl,.thumb-well.sm .tf,.thumb-well.sm .tc{display:none}
 
 /* ---------- overview ---------- */
 .hero{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:24px}
@@ -211,7 +200,9 @@ button.chip .ct{font-family:var(--mono);font-weight:500;font-size:11.5px;opacity
 .out-actions .wide2{grid-column:1/-1}
 .angle{margin:0 16px 16px;padding:14px;background:var(--raised);border-radius:var(--r-control);display:grid;gap:12px}
 .angle-hook{background:var(--surface);border-radius:var(--r-control);padding:12px;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.aud-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.aud-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px}
+.aud-row button{hyphens:none;overflow-wrap:normal;word-break:normal}
+.aud-row .nb{white-space:nowrap}
 .aud-row button{min-height:var(--h-touch);padding:4px 10px;line-height:1.25;border-radius:999px;border:0;background:var(--surface);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:transform var(--dur) var(--ease)}
 .aud-row button.on{background:var(--accent);color:var(--on-accent)}
 
@@ -244,9 +235,6 @@ button.chip .ct{font-family:var(--mono);font-weight:500;font-size:11.5px;opacity
 .asset-actions{padding:0 10px 10px}
 .asset-actions .btn{width:100%}
 .asset.compact .asset-main{padding:8px;gap:6px}
-.asset.compact .thumb-screen{padding:8px 4px}
-.asset.compact .thumb-screen .tl{font-size:13px}
-.asset.compact .thumb-well{height:190px}
 .asset.compact .asset-title{font-size:14px}
 .asset.compact .asset-actions{padding:0 8px 8px}
 .rows{display:grid;gap:8px}
@@ -270,7 +258,7 @@ button.chip .ct{font-family:var(--mono);font-weight:500;font-size:11.5px;opacity
 .drawer-foot{padding:12px 20px;padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-up);display:grid;gap:8px}
 .drawer-foot .actions .btn{flex:1}
 .foot-help{font-size:13px;color:var(--muted)}
-.d-top{display:flex;gap:14px;align-items:flex-start}
+.d-top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
 .d-top .info{display:grid;gap:6px;min-width:0}
 .d-top .chips{display:flex;flex-wrap:wrap;gap:6px}
 .linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--accent-text);font-weight:600;font-size:13.5px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
@@ -503,7 +491,6 @@ html.drawer-open .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
   .filter-g button.chip{flex:none}
   .filter-g::before{content:attr(data-label);flex:none;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
   .grid-assets{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .grid-assets .thumb-well{height:210px}
   .asset-main{padding:8px;gap:6px}
   .asset-title{font-size:14px}
   .row-asset{padding:10px 12px;gap:6px 10px}
@@ -551,6 +538,164 @@ html.drawer-open .toast{bottom:calc(120px + env(safe-area-inset-bottom))}
 .hero-actions .btn{width:100%}
 @media (max-width:767px){.hero-actions{min-width:0}.mode-line{margin-top:-4px}}
 .rrow-top .chip.code{min-width:60px;justify-content:center}
+
+/* ---------- channel-true previews ---------- */
+.pv-well{position:relative;background:var(--raised);border-radius:var(--r-control);display:grid;place-items:stretch center;height:270px;padding:36px 0 10px;overflow:hidden}
+.pv-well .chip{position:absolute;left:8px;top:8px;z-index:1;box-shadow:0 0 0 1px var(--surface)}
+.pv-well.lg{width:200px;height:auto;padding:10px;flex:none}
+.pv-well.sm{height:84px;width:52px;flex:none;padding:6px 4px}
+.asset.compact .pv-well{height:250px}
+.pv{height:100%;border-radius:8px;overflow:hidden;position:relative;min-width:0;max-width:100%}
+.pv-well.lg .pv{height:auto;width:100%}
+.pv-reel{position:relative;overflow:hidden;aspect-ratio:9/16;background:linear-gradient(165deg,#3a332b 0%,#1f1c19 55%,#141311 100%);color:#fff;display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;padding:8px}
+.pv-seg{display:flex;gap:3px}
+.pv-seg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;display:block}
+.pv-seg b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.pv-seg i.cur b{transform:scaleX(1);transition:transform 2.2s linear}
+.pv-seg i.done b{transform:scaleX(1)}
+.pv-fmt{font:500 11px/1.25 var(--mono);color:rgba(255,255,255,.66);min-width:0;word-break:normal;overflow-wrap:normal}
+.pv-fmt.prose{font:600 11px/1.25 var(--font)}
+.pv-cap{display:flex;align-items:center;justify-content:center;text-align:center;min-height:0;padding:0 2px}
+.pv-cap span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:800 13px/1.2 var(--head);letter-spacing:-.005em;color:#fff;overflow-wrap:normal;word-break:normal;hyphens:manual;opacity:1;transform:none;transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+.pv-cap span.out{opacity:0;transform:translateY(4px)}
+.pv-well.lg .pv-cap span{font-size:15px}
+.pv-foot{display:flex;align-items:center;gap:5px;font:600 11px/1 var(--font);color:rgba(255,255,255,.86)}
+.pv-foot svg,.pv-rchip svg{width:10px;height:10px;flex:none}
+.pv-reel>*{position:relative;z-index:1}
+.pv-reel.th::before{content:"";position:absolute;z-index:0;left:50%;top:24%;width:34%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);transform:translateX(-50%)}
+.pv-reel.th::after{content:"";position:absolute;z-index:0;left:50%;top:47%;width:86%;height:70%;border-radius:46% 46% 0 0;background:rgba(255,255,255,.08);transform:translateX(-50%)}
+.pv-reel.th:not(.sm) .pv-cap{align-items:flex-end;padding-bottom:10%}
+.pv-reel:not(.sm) .pv-cap span{text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.pv-reel.sm{padding:4px;grid-template-rows:auto;align-content:start}
+.pv-reel.sm .pv-seg i{height:2px}
+.pv-li,.pv-em,.pv-pg{background:#fff;color:#1b1a18;border:1px solid var(--line);aspect-ratio:3/4;padding:8px;display:grid;align-content:start;gap:6px}
+.pv-ln{display:block;height:5px;border-radius:3px;background:#e4e2dc}
+.pv-ln.s{width:60%}
+.pv-li-h{display:flex;align-items:center;gap:6px}
+.pv-av{width:20px;height:20px;border-radius:50%;background:#1b1a18;color:#fff;display:grid;place-items:center;font:700 11px/1 var(--font);flex:none}
+.pv-who b{font:700 11px/1.2 var(--font)}
+.pv-li-hook{font:700 12px/1.25 var(--font);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal}
+.pv-react{display:flex;gap:6px;border-top:1px solid #e4e2dc;padding-top:6px}
+.pv-react i{width:14px;height:6px;border-radius:3px;background:#cfccc4}
+.pv-em-sub{font:700 12px/1.25 var(--font);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal}
+.pv-em-to{font:500 11px/1.25 var(--font);color:#625e56}
+.pv-em-foot{font:500 11px/1 var(--font);color:#625e56;border-top:1px solid #e4e2dc;padding-top:6px;align-self:end}
+.pv-em{grid-template-rows:auto auto auto auto auto 1fr}
+.pv-pg{padding:0;gap:0}
+.pv-bar{background:#1b1a18;color:#fff;font:600 11px/1.2 var(--font);padding:6px 8px}
+.pv-pg-t{font:700 12px/1.25 var(--font);padding:8px 8px 0;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal}
+.pv-ck{display:flex;align-items:center;gap:6px;padding:3px 8px}
+.pv-ck i{width:10px;height:10px;border:1.5px solid #1b1a18;border-radius:2px;flex:none}
+.pv-ck u{display:block;flex:1;height:5px;border-radius:3px;background:#e4e2dc;text-decoration:none}
+.pv-rchip{position:absolute;right:6px;bottom:6px;background:#1b1a18;color:#fff;font:600 11px/1 var(--font);border-radius:6px;padding:5px 7px;display:flex;gap:4px;align-items:center}
+.pv.sm{padding:4px;gap:3px}
+.pv-pg.sm{padding:0}
+.pv-pg.sm .pv-bar{height:10px;padding:0;border-radius:0}
+.pv-pg.sm .pv-ln{margin:3px 4px}
+.pv-pg.sm .pv-rchip{width:14px;height:10px;padding:0;right:3px;bottom:3px}
+.asset-prev .pv-well.lg{width:132px}
+
+/* ---------- Referral Bridge ---------- */
+.stats.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1179px){.stats.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lanes{padding:4px 20px 16px}
+.lane{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 8px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.lane-t{font-weight:700;font-size:14px;padding-top:4px}
+.lane-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.lanes-cap{padding-top:14px}
+.lanes-cap p{margin:0 0 4px}
+.lanes-total{font-weight:600}
+.sends th.num,.sends td.num{text-align:right}
+.sends td,.sends th{text-align:left;vertical-align:top;font-size:13.5px}
+.sends td.num,.sends th.num{text-align:right}
+.sends td:last-child,.sends th:last-child{padding-right:16px}
+.sends td{overflow-wrap:anywhere}
+.sends .linkbtn{text-align:left;font-size:14px}
+.sends-cards{display:none;gap:10px}
+.sends-cards .linkbtn{font-size:15px;color:var(--text)}
+.niche{padding:18px 20px;display:grid;gap:10px}
+.niche .lab{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.niche h2{font:800 22px/1.2 var(--head);letter-spacing:-.02em;margin:0}
+.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
+.pillar{background:var(--raised);border-radius:var(--r-control);padding:12px;display:grid;gap:4px;align-content:start;min-width:0}
+.pillar b{font-size:14px;line-height:1.3}
+.pillar .q{font-size:13px;color:var(--muted);line-height:1.35}
+.pillar .pn{font-size:13px;font-weight:600;margin-top:4px}
+.moment{display:flex;gap:8px;align-items:flex-start;margin:14px 0;color:var(--muted);font-size:14px}
+.moment svg{width:16px;height:16px;flex:none;margin-top:2px}
+.lift-card{overflow:hidden}
+.lift-sum{padding:14px 18px;font-weight:600;background:var(--raised)}
+.lift-row{display:grid;grid-template-columns:170px minmax(0,1fr) 190px;gap:8px 20px;padding:16px 18px;border-top:1px solid var(--line);align-items:start}
+.lift-row:first-of-type{border-top:0}
+.lr-p b{font-size:15px}
+.lift-sum2{padding:0 18px 12px;font-size:13.5px;color:var(--muted);background:var(--raised)}
+.lift-row.flash{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+.lr-a .have{display:grid;gap:2px;justify-items:start;font-size:13.5px;color:var(--muted)}
+.prepared-line{margin:0 0 8px;font-size:14px}
+.lr-t{font-weight:600;margin-top:8px;line-height:1.35}
+.fit-list{display:grid;gap:10px}
+.fit-row{padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fr-main{display:flex;gap:12px;align-items:center;flex:1 1 320px;min-width:0;cursor:pointer}
+.fr-info{display:grid;gap:6px;min-width:0}
+.fr-info b{font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.fr-side{flex:none}
+.picker{display:grid;gap:8px}
+.two-way{font-size:13px}
+.sendlist li{display:block}
+.reels-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:1179px){.reels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.embed{position:relative;width:100%;height:540px;border-radius:12px;background:var(--raised);overflow:hidden}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.embed-fb{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:16px;font-size:13px;color:var(--muted)}
+.embed-fb b{color:var(--text);font-size:15px}
+.embed.loaded .embed-fb{display:none}
+.embed.fail iframe{display:none}
+.hlink{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.reel-card{padding:10px;display:grid;gap:12px}
+.reel-body{display:grid;gap:10px;padding:0 4px 4px}
+.reel-topic{margin:0;font-weight:600}
+.watch{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4}
+.reel-angle{display:grid;gap:8px}
+.reel-angle .h3-s{margin:0}
+.reel-angle-t{font-weight:600;line-height:1.35}
+.bench-head{display:grid;gap:8px;margin-bottom:16px}
+.bench-head h2{margin:0}
+.radar-seg{margin:0 0 18px;max-width:100%}
+.radar-seg button{white-space:normal;text-align:center}
+.acct-cards{display:none;gap:10px}
+.live-set{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.acct th.num,.acct td.num{text-align:right}
+.acct td,.acct th{vertical-align:top;font-size:13.5px}
+.acct td:first-child{text-align:left}
+.acct td:last-child,.acct th:last-child{text-align:left;padding-right:16px}
+@media (max-width:1099px){
+  .sends-tbl,.acct-tbl{display:none}
+  .sends-cards,.acct-cards{display:grid}
+  .lane{grid-template-columns:140px minmax(0,1fr)}
+  .pillars{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .stats.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats.five .stat:last-child{grid-column:1/-1}
+  .lanes{padding:4px 16px 16px}
+  .lane{grid-template-columns:minmax(0,1fr)}
+  .lane-steps{grid-template-columns:minmax(0,1fr);gap:12px}
+  .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lift-row{grid-template-columns:minmax(0,1fr)}
+  .reels-grid{grid-template-columns:minmax(0,1fr)}
+  .embed{height:500px}
+  .grid-assets .pv-well{height:250px}
+  .radar-seg{display:flex;width:100%}
+  .radar-seg button{flex:1}
+}
+.drawer .embed{height:480px}
+
+.embed.fail .t-load,.embed:not(.fail) .t-off{display:none}
+
+html{scroll-padding-bottom:16px}
+@media (max-width:767px){html{scroll-padding-bottom:calc(var(--tabh) + 16px)}}
+.main{scroll-padding-bottom:16px}
+.toast{width:max-content}
 
 </style>
 </head>
@@ -900,6 +1045,239 @@ window.GH_DATA = {
   ]
 };
 
+/* Growth Hub data, part 2: niche map, lift to partner niches, partner fit check, what came back,
+   and the live broker-niche benchmark. Loaded after data.js. Sample figures are labelled sample in the UI.
+   The benchmark accounts are real public Instagram accounts with figures as assessed 15 to 21 Dec 2026;
+   their reels are shown only through Instagram's own embed, never copied. */
+(function () {
+  var D = window.GH_DATA;
+
+  /* ---------- Your niche and its content pillars ---------- */
+  D.niche = {
+    core: "Self-employed founders",
+    also: ["Property investors", "Upsizers", "First home buyers"],
+    line: "The plan is organised into five pillars. A pillar is a question your clients keep asking.",
+    pillars: [
+      { id: "ready", name: "Getting loan-ready", q: "What do I need before I apply?", assets: ["a1", "a3", "a11", "a15"] },
+      { id: "income", name: "How lenders read your income", q: "How will a lender see my business?", assets: ["a2", "a9"] },
+      { id: "settle", name: "Buying and settling", q: "What happens between pre-approval and keys?", assets: ["a6", "a12"] },
+      { id: "next", name: "The next property", q: "Can we upsize or invest from here?", assets: ["a4", "a5", "a8", "a13"] },
+      { id: "care", name: "Staying looked after", q: "Is my loan still right for me?", assets: ["a7", "a10", "a14"] }
+    ]
+  };
+
+  /* ---------- Lift: the same pillar, re-cut for a partner's clients ----------
+     fit: strong = share as it is, version = needs a partner version, inhouse = keep in-house */
+  D.lift = {
+    intro: "Pick a partner type to see how each pillar is re-cut for their clients, and where it should stay in-house.",
+    fitLabels: { strong: "Strong fit", version: "Needs a partner version", inhouse: "Keep in-house" },
+    types: {
+      "Accountant": {
+        moment: "Their clients ask about buying at tax time and when the business has a good year.",
+        rows: {
+          ready: { fit: "strong", title: "Founder lending checklist", format: "1-pager + 60 sec reel", why: "A checklist they can hand to any client who mentions buying.", have: { asset: "a11", note: "In the plan as asset 11. Sent 1 Dec and 3 Dec" } },
+          income: { fit: "strong", title: "How lenders read business income: a guide for your clients", format: "1-pager", why: "Explains the lender's view of the figures the accountant prepares." },
+          settle: { fit: "inhouse", why: "Their clients rarely ask an accountant about settlement steps." },
+          next: { fit: "version", title: "Equity and the next property: questions to raise at tax time", format: "Email blurb", why: "Works once it is framed around the annual tax conversation." },
+          care: { fit: "version", title: "Annual review explainer for business owners", format: "1-pager", why: "Needs a founder example before it suits their client base." }
+        }
+      },
+      "Buyers' agent": {
+        moment: "Their clients need finance answers before the first inspection and again at offer.",
+        rows: {
+          ready: { fit: "version", title: "What to have ready before your first inspection", format: "60 sec reel", why: "Same list, reframed around the search they are about to start." },
+          income: { fit: "inhouse", why: "Too detailed for a buyer who is focused on finding the property." },
+          settle: { fit: "strong", title: "Pre-approval to settlement timeline", format: "60 sec reel + 1-pager", why: "A timeline they can hand over at the first meeting.", have: { asset: "a6", note: "1-pager sent 2 Dec. Reel version is asset 6" } },
+          next: { fit: "strong", title: "Upsizing: sell first or buy first?", format: "60 sec reel", why: "The question every upsizer asks their advocate." },
+          care: { fit: "inhouse", why: "The relationship ends at settlement for most of their clients." }
+        }
+      },
+      "Real estate agent": {
+        moment: "Vendors ask about their next purchase before they list. Buyers ask at open homes.",
+        rows: {
+          ready: { fit: "inhouse", why: "Agents act for the vendor, so buyer preparation is better sent by you." },
+          income: { fit: "inhouse", why: "No natural moment for this with a vendor or a buyer at an open home." },
+          settle: { fit: "version", title: "Settlement timeline for buyers", format: "1-pager", why: "Fits their buyer enquiry pack once the agency's steps are added." },
+          next: { fit: "strong", title: "Upsizing questions", format: "60 sec reel", why: "Helps a vendor feel ready to list, which the agent values." },
+          care: { fit: "inhouse", why: "Ongoing loan care sits outside the agent's relationship." }
+        }
+      },
+      "Financial planner": {
+        moment: "Their clients review everything once a year, including debt.",
+        rows: {
+          ready: { fit: "inhouse", why: "Their clients are usually past the first application." },
+          income: { fit: "version", title: "How lenders read income for professionals", format: "1-pager", why: "Needs examples that match a planner's client base." },
+          settle: { fit: "inhouse", why: "Purchase steps rarely come up in a planning review." },
+          next: { fit: "strong", title: "How investors think about buffers", format: "LinkedIn post + 1-pager", why: "Sits naturally beside the planner's own cash flow advice.", have: { asset: "a13", note: "In the plan as asset 13" } },
+          care: { fit: "strong", title: "Annual review explainer", format: "1-pager", why: "Lines up with the planner's own annual review.", have: { note: "Sent 9 Dec" } }
+        }
+      },
+      "Conveyancer": {
+        moment: "Their clients are mid-purchase and anxious about settlement day.",
+        rows: {
+          ready: { fit: "version", title: "What your lender needs before settlement", format: "1-pager", why: "The same list, trimmed to what matters in the last fortnight." },
+          income: { fit: "inhouse", why: "The loan is already approved by the time they are involved." },
+          settle: { fit: "strong", title: "Settlement day checklist", format: "1-pager", why: "Answers the calls both offices get in settlement week." },
+          next: { fit: "inhouse", why: "Too early to raise while a purchase is in progress." },
+          care: { fit: "inhouse", why: "Their involvement ends at settlement." }
+        }
+      },
+      "Property lawyer": {
+        moment: "Their clients are signing a contract and want to know finance will line up.",
+        rows: {
+          ready: { fit: "version", title: "Broker intro: what we check and when", format: "1-pager", why: "A short introduction a lawyer can pass to colleagues and clients." },
+          income: { fit: "inhouse", why: "Outside what a lawyer's client expects from them." },
+          settle: { fit: "version", title: "Finance steps alongside the contract", format: "1-pager", why: "Needs the contract milestones added before it fits." },
+          next: { fit: "version", title: "Buying the next property: finance questions for your clients", format: "Email blurb", why: "Useful once reviewed against the firm's own wording." },
+          care: { fit: "inhouse", why: "No ongoing relationship to attach it to." }
+        }
+      }
+    }
+  };
+
+  /* ---------- Partner fit check: the same rigour as the compliance check ---------- */
+  D.fitRules = [
+    { id: "F1", name: "Useful on its own", checks: "Helps the partner's client even if they never call you", pass: "Stands alone as something worth forwarding." },
+    { id: "F2", name: "Compliance cleared", checks: "Passed R1 to R8 with no open flag", pass: "No open flag on the compliance and tone check." },
+    { id: "F3", name: "Safe beside the partner's name", checks: "No selling, and no opinions on the partner's own field", pass: "Nothing a partner would hesitate to put their name beside." },
+    { id: "F4", name: "Still true in three months", checks: "No dates, market calls or trend formats", pass: "Evergreen. No date or market call." },
+    { id: "F5", name: "Clear next step, with consent", checks: "Invites a conversation. Introductions only with the client's yes", pass: "Ends with an invitation. Introductions happen with consent." }
+  ];
+  D.fitVerdicts = { share: "Shareable", version: "Needs a partner version", inhouse: "Keep in-house" };
+  D.fitNote = "A piece goes to a partner only when all five checks pass. Anything else gets a partner version or stays in-house. Referral arrangements are disclosed to clients.";
+  /* verdict per plan asset. fails: rule id to reason. Asset a4 also fails F2 while its flag is open (derived in the app). */
+  D.fit = {
+    a1: { verdict: "share", suits: ["Accountant"], note: "The checks are the same ones an accountant's client needs." },
+    a2: { verdict: "version", suits: ["Accountant"], fails: { F3: "The hook speaks straight to the buyer. A partner version speaks to the accountant's client." } },
+    a3: { verdict: "share", suits: ["Accountant"], note: "Written for founders and for the accountants who look after them." },
+    a4: { verdict: "version", suits: ["Financial planner"], fails: { F4: "Fixed or variable is a timing question. The partner version keeps to the question worth asking." }, flagFail: "Open compliance flag. Nothing goes to a partner until it is fixed." },
+    a5: { verdict: "share", suits: ["Financial planner", "Accountant"], note: "A plain definition a planner can pass on." },
+    a6: { verdict: "share", suits: ["Buyers' agent", "Conveyancer"], note: "A timeline partners can hand over at the first meeting." },
+    a7: { verdict: "inhouse", suits: [], fails: { F1: "A trend format built for the feed. It does not stand alone as a forward.", F4: "The format dates quickly." } },
+    a8: { verdict: "share", suits: ["Real estate agent", "Buyers' agent"], note: "Helps a vendor feel ready to list." },
+    a9: { verdict: "inhouse", suits: [], fails: { F1: "A personal story about Alex. It builds your brand, which is its job.", F3: "A partner's client needs something about their own situation." } },
+    a10: { verdict: "inhouse", suits: [], passNotes: { F4: "No market call. Tied to year end." }, fails: { F1: "Written for clients who already know you. Not a stand-alone piece for a partner's client.", F5: "Sent only to your own clients with consent on file. It is never forwarded." } },
+    a11: { verdict: "share", suits: ["Accountant"], note: "Built as a partner asset from the start.", sentAs: "Founder lending checklist" },
+    a12: { verdict: "version", suits: ["Buyers' agent"], fails: { F3: "Myth framing can read as correcting what an agent told the buyer. The partner version drops the myths and keeps the facts." } },
+    a13: { verdict: "share", suits: ["Financial planner"], note: "Sits beside the planner's own cash flow advice." },
+    a14: { verdict: "version", suits: ["Financial planner"], fails: { F1: "It is about your habit. The partner version explains what an annual review covers." } },
+    a15: { verdict: "share", suits: ["Buyers' agent", "Accountant", "Conveyancer"], note: "Useful to anyone about to have a first finance conversation." }
+  };
+
+  /* ---------- What came back (sample, last 30 days) ---------- */
+  D.returns = {
+    caption: "Sample, last 30 days",
+    lanes: [
+      { id: "content", title: "From your content", steps: [
+        { label: "Proven reels", count: 2, note: "3.0x median or more" },
+        { label: "Profile visits", count: 96, note: "From those two reels, last 30 days" },
+        { label: "DMs", count: 4, note: "Asked a question, last 30 days" },
+        { label: "Discovery calls", count: 3, note: "Booked with Alex" }
+      ] },
+      { id: "partners", title: "From your partners", steps: [
+        { label: "Partner assets sent", count: 4, note: "To 4 partners" },
+        { label: "Partners who forwarded", count: 2, note: "On to their clients" },
+        { label: "Introductions", count: 4, note: "With the client's yes" },
+        { label: "Discovery calls", count: 2, note: "Booked with Alex" }
+      ] }
+    ],
+    total: "5 discovery calls in the last 30 days: 3 from Proven reels, 2 from partner introductions.",
+    totalNote: "Performance counts every visit and DM since each post went live, so its totals are higher.",
+    sends: [
+      { partner: "r1", asset: "Founder lending checklist", kind: "1-pager + 60 sec reel", sent: "3 Dec 2026", forwarded: "Forwarded", detail: "Sent on to 14 clients (partner-reported)", intros: 2, calls: 1, status: "1 application in progress" },
+      { partner: "r2", asset: "Pre-approval to settlement timeline, 1-pager", kind: "1-pager", sent: "2 Dec 2026", forwarded: "Forwarded", detail: "Handed to buyers at first meetings", intros: 2, calls: 1, status: "1 pre-approval in progress" },
+      { partner: "r4", asset: "Annual review explainer", kind: "1-pager", sent: "9 Dec 2026", forwarded: "Not yet", detail: "Planner intends to use it in January reviews", intros: 0, calls: 0, status: "Follow up mid Jan 2027" },
+      { partner: "r6", asset: "Founder lending checklist", kind: "1-pager + 60 sec reel", sent: "1 Dec 2026", forwarded: "Not yet", detail: "Opened, and commented on the LinkedIn post", intros: 0, calls: 0, status: "Reconnect in January" }
+    ],
+    trackNote: "How it is tracked: every partner asset carries its own link and a partner code, so a forward and an enquiry can be traced to the piece and the partner. Each partner gets a quarterly summary of what they shared and where it stands, with client consent.",
+    /* Goodwill runs both ways: clients you introduced to each partner, last 12 months (sample) */
+    given: { r1: 4, r2: 3, r3: 2, r4: 3, r5: 6, r6: 0, r7: 0, r8: 1 }
+  };
+
+  /* keep partner touchpoints consistent with the send log */
+  D.partners.forEach(function (p) {
+    if (p.id === "r6") { p.nudge = "Follow up on the checklist in January"; }
+    if (p.id === "r1") { p.last = "Founder checklist sent, 3 Dec 2026"; p.nudge = "Send January founder update, week of 11 Jan 2027"; }
+  });
+  D.bridge.summary = D.returns.total;
+
+  /* ---------- Live benchmark: real broker-niche accounts, as assessed ---------- */
+  D.benchmark = {
+    title: "Your niche: mortgage and finance creators",
+    asOf: "Public figures as assessed 15 to 21 Dec 2026. Reels play from Instagram and need an internet connection.",
+    note: "A big account is no guarantee. What matters is how often a post beats that account's own median, and by how much.",
+    accounts: [
+      { name: "Robbo Roper", handle: "trusted.finance", followers: 551434, perWeek: 61.1, median: 8748, n: 40, outliers: 13, rate: 32.5, avg: 16.30, why: "Largest reach, posts many times a day, humour led" },
+      { name: "Tom Moffat", handle: "tmoffs", followers: 82364, perWeek: 4.85, median: 6215, n: 33, outliers: 3, rate: 9.1, avg: 20.39, why: "Highest average multiple, mortgage explainers, Canadian audience" },
+      { name: "Leigh Morris", handle: "financial.leigh", followers: 68857, perWeek: 0.70, median: 90519, n: 8, outliers: 0, rate: 0, avg: null, why: "Highest median on polished tax and policy explainers" },
+      { name: "Harley Giddings", handle: "propertywithharley", followers: 65285, perWeek: 3.40, median: 21699.5, n: 40, outliers: 3, rate: 7.5, avg: 4.67, why: "Built on his own property journey" },
+      { name: "Tom Hawley", handle: "tom_hawley_", followers: 50043, perWeek: 4.38, median: 18001, n: 45, outliers: 5, rate: 11.1, avg: 5.78, why: "Steady talking-head commentary on policy and the market" },
+      { name: "Morgan Owen", handle: "_pennyfinance", followers: 17246, perWeek: 3.48, median: 3426.5, n: 38, outliers: 3, rate: 7.9, avg: 11.68, why: "Humour about common objections" },
+      { name: "Jason Wylie", handle: "jason.d.wylie", followers: 5380, perWeek: 4.98, median: 5148, n: 40, outliers: 8, rate: 20.0, avg: 9.70, why: "Strong outlier rate on a small following" },
+      { name: "Peter Savage", handle: "peter.savagemoney", followers: 11553, perWeek: 12.93, median: 2477, n: 35, outliers: 1, rate: 2.9, avg: 4.03, why: "High frequency, personality led" },
+      { name: "Corey Goldby", handle: "financewithcozza", followers: 2245, perWeek: 18.79, median: 815, n: 43, outliers: 14, rate: 32.6, avg: 8.01, why: "High outlier rate from a small base" },
+      { name: "Redom Syed", handle: "redomsyed", followers: 5314, perWeek: 18.04, median: 1173, n: 44, outliers: 5, rate: 11.4, avg: 5.53, why: "Frequent property market commentary" }
+    ],
+    /* Top reels shown live. watch = what our compliance check would catch before a broker version is made. */
+    reels: [
+      { id: "DgwdkMSA8MU", handle: "jason.d.wylie", name: "Jason Wylie", multiple: 17.86, topic: "A question everyone is asking about the market",
+        works: "A short question in the hook that the viewer already has in their head.", watch: "R8: market calls need a source. R2: no predictions.",
+        angle: "Nobody can pick the bottom of the market. Here's what you can control before you buy", audience: "First home buyers" },
+      { id: "Dd5tLASv1DL", handle: "_pennyfinance", name: "Morgan Owen", multiple: 18.99, topic: "The buyer who says they will wait",
+        works: "Names an objection people hear every week, with humour.", watch: "R1: the original leans on rate talk. The broker version removes it.",
+        angle: "Waiting for the perfect time to buy? What to get ready while you wait", audience: "First home buyers" },
+      { id: "DfhkYuTAMQ5", handle: "tmoffs", name: "Tom Moffat", multiple: 33.24, topic: "Paying a mortgage down sooner",
+        works: "A specific number in the hook and one mechanism explained.", watch: "R2: a promised result is an outcome claim. The broker version explains the mechanism only.",
+        angle: "How an offset account works, and the question to ask about your own loan", audience: "First home buyers", asset: "a7" },
+      { id: "Dg8oExDhrNg", handle: "tom_hawley_", name: "Tom Hawley", multiple: 9.47, topic: "A low deposit scheme, explained with an opinion",
+        works: "A timely policy question in the first line and a clear point of view.", watch: "R8: every figure needs a source. R3: keep it general.",
+        angle: "Using a low deposit scheme? Three questions to ask before you do", audience: "First home buyers" },
+      { id: "Df37aDSBlQB", handle: "propertywithharley", name: "Harley Giddings", multiple: 5.98, topic: "Reassurance from his own journey",
+        works: "Makes people feel seen. Personal and unpolished.", watch: "R3: keep it to your own story, with no advice to the viewer.",
+        angle: "Buying later than your friends? What I tell clients who feel behind", audience: "First home buyers" },
+      { id: "DhEdIiySyj5", handle: "financial.leigh", name: "Leigh Morris", multiple: 2.31, topic: "A stamp duty idea for upsizers and downsizers",
+        works: "A polished explainer that frames a policy as a question.", watch: "R8: policy facts need a source. Below 3.0x, so a format reference only.",
+        angle: "Upsizing or downsizing? Where stamp duty sits in the numbers, explained simply", audience: "Upsizers", asset: "a8" }
+    ],
+    embedNote: "Shown through Instagram's own player. Nothing is copied or stored here.",
+    refNote: "Format reference only. The broker version removes rate and outcome talk."
+  };
+
+  /* Storyboard lines for the moving previews: the on-screen text of each beat, in order */
+  D.partnerSend.outline = [
+    "Who it is for: name one of their clients who would use this.",
+    "Why it helps their clients: one plain sentence.",
+    "The ask: invite a conversation. Introductions only with the client's yes."
+  ];
+  D.previewNote = "Preview built from the hook and beats. The real cut replaces it after the edit.";
+
+  D.demoPath = [
+    "Overview: under Needs you, tap the flagged caption on asset 4",
+    "Run the compliance and tone check, apply the fix, approve",
+    "Outlier Radar: play a live reel from your niche, then turn an outlier into a broker angle and add it to the plan",
+    "Performance: switch between the 48 hour and 7 day reads, queue a sequel",
+    "Referral Bridge: lift a pillar into a partner niche, open the partner fit check, then see what came back",
+    "Switch between Done-for-you and Done-with-you at any point"
+  ];
+
+  /* On-screen lines for each reel preview: what the viewer reads, in order. */
+  window.GH_DATA.shots = {
+    a1: ["3 things I check first", "1. Two years of financials", "2. How you pay yourself", "3. What the business owes", "Have these ready before we talk"],
+    a2: ["Beyond your tax return", "Lenders read the whole business", "Income, add-backs, trading history", "Ask how yours will be read"],
+    a4: ["Fix or variable?", "Wrong first question", "Ask: what could change in 3 years?", "Then choose the structure"],
+    a6: ["Pre-approval to settlement", "1. Pre-approval", "2. Offer accepted", "3. Formal approval", "4. Documents signed", "5. Keys"],
+    a7: ["Offset vs redraw", "Offset: a separate account", "Redraw: inside the loan", "Ask which suits how you save"],
+    a8: ["5 questions before you sell", "Sell first or buy first?", "What will the move cost?", "How long between settlements?", "Ask before you list"],
+    a12: ["Pre-approval myths", "Myth: it is a guarantee", "Myth: it lasts forever", "Myth: every lender is the same", "Ask what yours covers"],
+    a14: ["One call a year", "Life changes. Loans stay put", "So we call every client", "15 minutes, once a year"],
+    a15: ["What to have ready", "ID and recent payslips", "3 months of statements", "A rough idea of your budget", "Then the first call is easy"],
+    s1: ["What clients ask", "Is my loan still right?", "Should I fix now?", "What changed this year?"],
+    s2: ["Self-employed edition", "Two years of financials", "BAS and business statements", "How you pay yourself"],
+    s3: ["One call a year, take 2", "Life changes. Loans stay put", "So we call every client"],
+    s4: ["What to have ready, take 2", "ID and recent payslips", "3 months of statements"]
+  };
+})();
+
 /* Lucide-style inline icons. 24 grid, stroke 1.7, round caps, fill none. */
 (function () {
   var P = {
@@ -990,15 +1368,44 @@ window.GH_DATA = {
       }
     };
   }
+  function fixState(s) {
+    var u = s.ui;
+    if (!u.bridgeTab) { u.bridgeTab = 'back'; }
+    if (!D.lift.types[u.liftType]) { u.liftType = D.partnerTypes[0]; }
+    if (['back', 'lift', 'fit', 'partners'].indexOf(u.bridgeTab) < 0) { u.bridgeTab = 'back'; }
+    if (['all', 'share', 'version', 'inhouse'].indexOf(u.fitFilter) < 0) { u.fitFilter = 'all'; }
+    if (u.radarSet !== 'nearby' && u.radarSet !== 'live') { u.radarSet = 'nearby'; }
+    if (!isObj(u.benchSort) || (u.benchSort.key !== 'rate' && u.benchSort.key !== 'avg')) { u.benchSort = { key: 'rate', dir: 'desc' }; }
+    if (!u.fitFilter) { u.fitFilter = 'all'; }
+    if (!u.radarSet) { u.radarSet = 'nearby'; }
+    if (!u.benchSort) { u.benchSort = { key: 'rate', dir: 'desc' }; }
+    if (!s.lifted) { s.lifted = {}; }
+    if (s.showLive === undefined) { s.showLive = true; }
+    return s;
+  }
+  function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function validState(s) {
+    try {
+      if (!isObj(s) || s.v !== 1 || (s.mode !== 'dfy' && s.mode !== 'dwy') || (s.theme !== 'light' && s.theme !== 'dark')) { return false; }
+      if (!isObj(s.ui) || !isObj(s.ui.radarFilters) || !isObj(s.ui.perfSort) || !isObj(s.ui.angleAud) || typeof s.ui.planStage !== 'string' || typeof s.ui.planView !== 'string') { return false; }
+      if (!isObj(s.outliers) || !isObj(s.partners) || !isObj(s.queued)) { return false; }
+      if (!Array.isArray(s.assets) || !s.assets.length) { return false; }
+      var ids = {};
+      for (var i = 0; i < s.assets.length; i++) { var a = s.assets[i]; if (!isObj(a) || typeof a.id !== 'string' || !isObj(a.beats) || typeof a.title !== 'string' || typeof a.stage !== 'string') { return false; } ids[a.id] = 1; }
+      for (var j = 0; j < D.assets.length; j++) { if (!ids[D.assets[j].id]) { return false; } }
+      for (var k = 0; k < D.outliers.length; k++) { if (!isObj(s.outliers[D.outliers[k].id])) { return false; } }
+      for (var m = 0; m < D.partners.length; m++) { var p = s.partners[D.partners[m].id]; if (!isObj(p) || typeof p.last !== 'string') { return false; } }
+      return true;
+    } catch (e) { return false; }
+  }
   var S = (function () {
     var s = readStore();
-    if (!s || s.v !== 1 || !s.ui || !s.assets) { return seed(); }
-    return s;
+    return fixState(validState(s) ? s : seed());
   })();
   function save() { writeStore(); }
 
   /* transient UI state (not persisted) */
-  var T = { angleOpen: null, noteFor: null, note: {}, prepared: {}, reveal: null, resetAsk: false };
+  var T = { angleOpen: null, noteFor: null, note: {}, prepared: {}, reveal: null, resetAsk: false, fitPicker: null };
   var DR = null; // open drawer {type, id}
   var cur = 'overview';
   var lastFocusKey = null;
@@ -1056,6 +1463,7 @@ window.GH_DATA = {
   function compStatus(a) {
     if (openFlag(a)) { return { k: 'bad', word: 'Flag: says "' + a.flag.phrase + '"' }; }
     if (a.fixed || a.fixedHistory) { return { k: 'ok', word: 'Fixed' }; }
+    if (a.userAdded && !a.complianceRun) { return { k: '', word: 'not checked yet' }; }
     return { k: 'ok', word: 'Pass' };
   }
   function preflightLine(a) {
@@ -1113,14 +1521,15 @@ window.GH_DATA = {
       }).join('') + '</div>';
   }
   function renderTopbar() {
-    var n = reviewCount();
-    var long = n > 0 ? n + ' waiting for your approval' : 'Nothing waiting on you';
-    var short = n > 0 ? n + ' to approve' : 'All clear';
+    var n = reviewCount(), fl = S.assets.filter(openFlag);
+    var long = n > 0 ? n + ' waiting for your approval' : (fl.length ? plural(fl.length, 'flag') + ' to fix' : 'Nothing waiting on you');
+    var short = n > 0 ? n + ' to approve' : (fl.length ? plural(fl.length, 'flag') + ' to fix' : 'All clear');
+    var pillAct = n === 0 && fl.length ? ' data-action="needs" data-k="asset" data-id="' + fl[0].id + '"' : ' data-action="review"';
     $('#topbar').innerHTML =
       '<a class="brand" href="#overview" data-nav="overview" aria-label="Growth Hub, Overview">' + MARK +
       '<span class="brand-word">Growth Hub</span><span class="brand-for">for Harbour &amp; Park</span></a>' +
       '<div class="topbar-right">' +
-      '<button type="button" class="queue-pill' + (n > 0 ? ' busy' : '') + '" data-action="review" id="queue-pill"><span class="queue-dot"></span><span class="long">' + esc(long) + '</span><span class="short">' + esc(short) + '</span></button>' +
+      '<button type="button" class="queue-pill' + (n > 0 || fl.length ? ' busy' : '') + '"' + pillAct + ' id="queue-pill"><span class="queue-dot"></span><span class="long">' + esc(long) + '</span><span class="short">' + esc(short) + '</span></button>' +
       modeSeg('mode-seg') +
       '<a class="icon-btn top-more" href="#more" data-nav="more" aria-label="More"' + (cur === 'more' ? ' aria-current="page"' : '') + '>' + ic('more') + '</a>' +
       '</div>';
@@ -1149,12 +1558,118 @@ window.GH_DATA = {
   }
 
   /* ---------- shared card pieces ---------- */
-  function thumb(a) {
-    return '<div class="thumb-well">' + stageChip(a.stage) +
-      '<div class="thumb-screen"><span class="tf' + (isCode(a.format) ? '' : ' prose') + '">' + esc(a.format) + '</span><span class="tl">' + esc(a.thumb) + '</span><span class="tc">' + esc(chanLabel(a.channel)) + '</span></div></div>';
+  /* ---------- channel-true previews (one component) ---------- */
+  var PLAYSVG = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg>';
+  function beatShort(t) { var m = String(t || '').match(/^[^.!?]*[.!?]?/); return (m && m[0] ? m[0] : String(t || '')).trim(); }
+  function clipWords(t, n) {
+    t = String(t || '').trim(); if (t.length <= n) { return t; }
+    var c = t.slice(0, n + 1), i = c.lastIndexOf(' ');
+    return (i > 12 ? c.slice(0, i) : t.slice(0, n)).replace(/[\s,.;:'"]+$/, '') + '…';
   }
-  function miniThumb(a) {
-    return '<div class="thumb-well sm"><div class="thumb-screen"><span class="tl">' + esc(a.thumb) + '</span></div></div>';
+  function pvLines(a) {
+    var s = a.shots || (D.shots && D.shots[a.id]);
+    if (s && s.length) { return s; }
+    var src = a.userAdded ? (a.hook || a.title) : (a.thumb || a.hook || a.title);
+    var parts = String(src).match(/[^.!?]+[.!?]*/g) || [src];
+    return parts.map(function (x) { return clipWords(x, 96); }).filter(function (x) { return x; });
+  }
+  function pvFrame(a, size) {
+    var ch = a.channel, sm = size === 'sm';
+    if (ch === 'reel') {
+      var lines = pvLines(a);
+      var segs = lines.map(function () { return '<i><b></b></i>'; }).join('');
+      if (sm) { return '<div class="pv pv-reel sm"><div class="pv-seg">' + segs + '</div></div>'; }
+      return '<div class="pv pv-reel' + (/talking|story|pov|scenario/.test(a.format || '') ? ' th' : '') + '" data-lines="' + esc(JSON.stringify(lines)) + '"><div class="pv-seg">' + segs + '</div>' +
+        '<span class="pv-fmt' + (isCode(a.format) ? '' : ' prose') + '">' + esc(a.format) + '</span>' +
+        '<div class="pv-cap"><span>' + esc(lines[0]) + '</span></div><div class="pv-foot">' + PLAYSVG + 'Reel</div></div>';
+    }
+    if (ch === 'linkedin') {
+      if (sm) { return '<div class="pv pv-li sm"><i class="pv-ln"></i><i class="pv-ln"></i><i class="pv-ln s"></i></div>'; }
+      return '<div class="pv pv-li"><div class="pv-li-h"><span class="pv-av">A</span><span class="pv-who"><b>Alex Harbour</b></span></div>' +
+        '<b class="pv-li-hook">' + esc(a.hook || a.title) + '</b><i class="pv-ln"></i><i class="pv-ln s"></i><div class="pv-react"><i></i><i></i><i></i></div></div>';
+    }
+    if (ch === 'email') {
+      if (sm) { return '<div class="pv pv-em sm"><i class="pv-ln"></i><i class="pv-ln"></i><i class="pv-ln s"></i></div>'; }
+      return '<div class="pv pv-em"><div class="pv-em-sub">' + esc(a.title) + '</div><div class="pv-em-to">To: clients with consent on file</div>' +
+        '<i class="pv-ln"></i><i class="pv-ln"></i><i class="pv-ln s"></i><div class="pv-em-foot">Opt out</div></div>';
+    }
+    var hasReel = /reel/i.test(a.format || '');
+    if (sm) { return '<div class="pv pv-pg sm"><i class="pv-bar"></i><i class="pv-ln"></i><i class="pv-ln"></i>' + (hasReel ? '<i class="pv-rchip"></i>' : '') + '</div>'; }
+    return '<div class="pv pv-pg"><div class="pv-bar">Harbour &amp; Park</div><b class="pv-pg-t">' + esc(a.title) + '</b>' +
+      '<div class="pv-ck"><i></i><u></u></div><div class="pv-ck"><i></i><u></u></div><div class="pv-ck"><i></i><u></u></div>' +
+      (hasReel ? '<span class="pv-rchip">' + PLAYSVG + 'Reel</span>' : '') + '</div>';
+  }
+  function pvWell(a, size, noChip) {
+    return '<div class="pv-well' + (size === 'card' ? '' : ' ' + size) + '">' + (size === 'card' && !noChip && a.stage ? stageChip(a.stage) : '') + pvFrame(a, size) + '</div>';
+  }
+  function thumb(a) { return pvWell(a, 'card'); }
+  function miniThumb(a) { return pvWell(a, 'sm'); }
+  var PV = { io: null, items: [] };
+  var REDUCED = window.matchMedia('(prefers-reduced-motion:reduce)');
+  function pvMark(it) {
+    var segs = it.el.querySelectorAll('.pv-seg i');
+    if (it.i === 0) {
+      for (var k = 0; k < segs.length; k++) { segs[k].className = ''; }
+      void it.el.offsetWidth;
+    }
+    for (var j = 0; j < segs.length; j++) { segs[j].className = j < it.i ? 'done' : (j === it.i ? 'cur' : ''); }
+  }
+  function pvTick(it) {
+    if (!document.body.contains(it.el) || !it.vis) { it.run = false; return; }
+    if (DR && !it.el.closest('#drawer')) { it.t = setTimeout(function () { pvTick(it); }, 600); return; }
+    var cap = it.el.querySelector('.pv-cap span');
+    it.i = (it.i + 1) % it.lines.length;
+    cap.classList.add('out');
+    setTimeout(function () { cap.textContent = it.lines[it.i]; cap.classList.remove('out'); pvMark(it); }, 200);
+    it.t = setTimeout(function () { pvTick(it); }, 2200);
+  }
+  function pvInit() {
+    if (PV.io) { PV.io.disconnect(); PV.io = null; }
+    PV.items.forEach(function (it) { clearTimeout(it.t); });
+    PV.items = [];
+    if (REDUCED.matches || !('IntersectionObserver' in window)) { return; }
+    var els = document.querySelectorAll('.pv-reel[data-lines]');
+    if (!els.length) { return; }
+    PV.io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var it = en.target._pv; if (!it) { return; }
+        it.vis = en.isIntersecting;
+        if (it.vis && !it.run) { it.run = true; pvMark(it); it.t = setTimeout(function () { pvTick(it); }, 1400 + (it.idx % 6) * 380); }
+      });
+    });
+    Array.prototype.forEach.call(els, function (el, idx) {
+      var it = { el: el, i: 0, lines: JSON.parse(el.getAttribute('data-lines')), idx: idx, run: false, vis: false, t: 0 };
+      el._pv = it; PV.items.push(it); PV.io.observe(el);
+    });
+  }
+  /* ---------- Instagram embed with offline fallback ---------- */
+  function embedHtml(id, name) {
+    var online = navigator.onLine !== false;
+    return '<div class="embed' + (online ? '' : ' fail') + '" data-embed="' + id + '"><div class="embed-fb"><b>' + esc(name) + '</b><span class="t-load">Loading the live preview</span><span class="t-off">Live preview needs an internet connection</span>' +
+      '<a class="hlink" href="https://www.instagram.com/reel/' + id + '/" target="_blank" rel="noopener noreferrer">Open on Instagram</a></div>' +
+      (online ? '<iframe src="https://www.instagram.com/reel/' + id + '/embed/" loading="lazy" allowtransparency="true" allowfullscreen scrolling="no" title="Reel by ' + esc(name) + '"></iframe>' : '') + '</div>';
+  }
+  var EIO = null;
+  function EMBED_MS() { return +window.GH_EMBED_TIMEOUT || 20000; }
+  function embedInit() {
+    var boxes = document.querySelectorAll('.embed:not([data-wired])');
+    if (!boxes.length) { return; }
+    if (!EIO && 'IntersectionObserver' in window) {
+      EIO = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (!en.isIntersecting) { return; }
+          var box = en.target; EIO.unobserve(box);
+          setTimeout(function () { if (!box.classList.contains('loaded')) { box.classList.add('fail'); } }, EMBED_MS());
+        });
+      });
+    }
+    Array.prototype.forEach.call(boxes, function (box) {
+      box.setAttribute('data-wired', '1');
+      var fr = box.querySelector('iframe');
+      if (!fr) { box.classList.add('fail'); return; }
+      fr.addEventListener('load', function () { box.classList.remove('fail'); box.classList.add('loaded'); });
+      if (EIO) { EIO.observe(box); } else { setTimeout(function () { if (!box.classList.contains('loaded')) { box.classList.add('fail'); } }, EMBED_MS()); }
+    });
   }
   function nextAction(a) {
     if (a.stage === 'winner') { return ''; }
@@ -1171,7 +1686,7 @@ window.GH_DATA = {
     if (!compact) {
       h += '<div class="asset-meta">' + fmtText(a.format) + '<br>Asset ' + a.n + ', ' + esc(a.audience) + '</div>';
     }
-    h += '<div class="sl"><span class="dot ' + cs.k + '"></span><span>' + esc(cs.word) + '</span></div>';
+    h += '<div class="sl"><span class="dot ' + cs.k + '"></span><span>' + esc(cs.k === '' ? 'Compliance: ' + cs.word : cs.word) + '</span></div>';
     if (!compact) {
       h += '<div class="asset-meta">' + esc(preflightLine(a)) + '</div>';
       if (a.carried) { h += '<div class="asset-meta">' + esc(a.carried) + '</div>'; }
@@ -1190,7 +1705,7 @@ window.GH_DATA = {
       (a.revisionNote ? '<span style="color:var(--warn)">Revision: ' + esc(a.revisionNote) + '</span>' : '') + '</div></div></div>' +
       '<div>' + stageChip(a.stage) + '</div>' +
       '<div class="rchan">' + esc(chanLabel(a.channel)) + '</div>' +
-      '<div class="rcomp"><span class="dot ' + cs.k + '"></span>' + esc(cs.k === 'bad' ? 'Flag' : cs.word) + '</div>' +
+      '<div class="rcomp"><span class="dot ' + cs.k + '"></span>' + esc(cs.k === 'bad' ? 'Flag' : (cs.k === '' ? 'Not checked' : cs.word)) + '</div>' +
       (nextAction(a) || '<span></span>') + '</article>';
   }
 
@@ -1282,11 +1797,67 @@ window.GH_DATA = {
     return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-action="rf" data-k="' + group + '" data-v="' + esc(val) + '" aria-pressed="' + on + '">' + esc(label) + ' <span class="ct">' + oCount(group, val) + '</span></button>';
   }
   var STATUS_LABEL = { 'new': 'New', shortlisted: 'Shortlisted', added: 'Added to plan' };
+  function radarSetNow() { return S.showLive && S.ui.radarSet === 'live' ? 'live' : 'nearby'; }
+  function radarSeg() {
+    if (!S.showLive) { return ''; }
+    var on = radarSetNow();
+    return '<div class="seg radar-seg" role="group" aria-label="Outlier set">' + [['nearby', 'Nearby niches (sample)'], ['live', 'Your niche, live']].map(function (x) {
+      return '<button type="button" data-action="rset" data-v="' + x[0] + '" aria-pressed="' + (on === x[0]) + '"' + (on === x[0] ? ' class="on"' : '') + '>' + esc(x[1]) + '</button>';
+    }).join('') + '</div>';
+  }
+  function benchAccounts() {
+    var k = S.ui.benchSort.key, d = S.ui.benchSort.dir === 'asc' ? 1 : -1;
+    return D.benchmark.accounts.slice().sort(function (a, b) {
+      var x = a[k === 'avg' ? 'avg' : 'rate'], y = b[k === 'avg' ? 'avg' : 'rate'];
+      if (x == null && y == null) { return a.name < b.name ? -1 : 1; }
+      if (x == null) { return 1; }
+      if (y == null) { return -1; }
+      return (x - y) * d || (a.name < b.name ? -1 : 1);
+    });
+  }
+  function avgText(v) { return v == null ? 'None yet' : v.toFixed(2) + 'x'; }
+  function reelInPlan(r) { return S.assets.some(function (a) { return a.hook === r.angle || a.title === r.angle; }); }
+  function reelCard(r) {
+    var ref = r.asset ? getAsset(r.asset) : null;
+    var act = ref ? '<button type="button" class="linkbtn" data-action="open-asset" data-id="' + ref.id + '">Reference for asset ' + ref.n + '</button>' :
+      (reelInPlan(r) ? '<button type="button" class="btn sm" disabled>Already in the plan</button>' : '<button type="button" class="btn sm primary" data-action="reel-add" data-id="' + r.id + '">Add to content plan</button>');
+    return '<article class="card reel-card" data-reel="' + r.id + '">' + embedHtml(r.id, r.name) +
+      '<div class="reel-body"><div class="reel-who"><b>' + esc(r.name) + '</b> <span class="muted small">@' + esc(r.handle) + '</span></div>' +
+      '<div class="chip-row"><span class="chip mult' + (r.multiple >= 3 ? ' ok' : '') + '">' + r.multiple.toFixed(2) + 'x their median</span></div>' +
+      '<p class="reel-topic">' + esc(r.topic) + '</p><p class="out-why"><b>Why it works:</b> ' + esc(r.works) + '</p>' +
+      '<div class="watch"><span class="chip warn">Watch</span><span><b>Compliance watch,</b> ' + esc(r.watch) + '</span></div>' +
+      '<div class="well reel-angle"><div class="h3-s">Broker angle</div><div class="reel-angle-t">' + esc(r.angle) + '</div><div class="chip-row">' + chip(r.audience) + '</div><div>' + act + '</div></div></div></article>';
+  }
+  function liveRadar() {
+    var B = D.benchmark, accts = benchAccounts(), k = S.ui.benchSort.key;
+    var h = '<section class="card pad bench-head" aria-label="Your niche, live"><h2>' + esc(B.title) + '</h2><p class="muted" style="margin:0">' + esc(B.note) + '</p><p class="fine" style="margin:0">' + esc(B.asOf) + '</p></section>';
+    h += '<div class="reels-grid">' + B.reels.map(reelCard).join('') + '</div><p class="fine" style="margin-top:12px">' + esc(B.embedNote) + '</p>';
+    function th(label, key) {
+      var on = k === key;
+      return '<th scope="col" class="num" aria-sort="' + (on ? (S.ui.benchSort.dir === 'asc' ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-action="bsort" data-v="' + key + '">' + esc(label) + ic('sort') + '</button></th>';
+    }
+    h += '<section class="section" aria-label="Accounts studied"><div class="sec-head"><h2>Accounts studied</h2></div>' +
+      '<div class="card table-card acct-tbl"><table class="tbl acct"><thead><tr><th scope="col" style="width:20%">Account</th><th scope="col" class="num" style="width:9%">Followers</th><th scope="col" class="num" style="width:8%">Posts a week</th><th scope="col" class="num" style="width:12%">Median views</th>' +
+      th('3x+ outliers', 'rate') + th('Average multiple', 'avg') + '<th scope="col" style="width:23%">Why it is worth studying</th></tr></thead><tbody>' +
+      accts.map(function (a) {
+        return '<tr data-acct="' + a.handle + '"><td><b>' + esc(a.name) + '</b><br><a class="hlink" href="https://www.instagram.com/' + a.handle + '/" target="_blank" rel="noopener noreferrer">@' + esc(a.handle) + '</a></td>' +
+          '<td class="num fig">' + fmtNum(a.followers) + '</td><td class="num fig">' + a.perWeek.toFixed(1) + '</td><td class="num fig">' + fmtNum(a.median) + '<div class="small muted">n = ' + a.n + '</div></td>' +
+          '<td class="num fig">' + a.outliers + ' (' + a.rate + '%)</td><td class="num m">' + avgText(a.avg) + '</td><td>' + esc(a.why) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="acct-cards"><div class="seg" role="group" aria-label="Sort accounts"><button type="button" data-action="bsort" data-v="rate" aria-pressed="' + (k === 'rate') + '"' + (k === 'rate' ? ' class="on"' : '') + '>Outlier rate</button><button type="button" data-action="bsort" data-v="avg" aria-pressed="' + (k === 'avg') + '"' + (k === 'avg' ? ' class="on"' : '') + '>Average multiple</button></div>' +
+      accts.map(function (a) {
+        return '<article class="card pcard" data-acct="' + a.handle + '"><div class="pcard-top"><b>' + esc(a.name) + '<br><a class="hlink" href="https://www.instagram.com/' + a.handle + '/" target="_blank" rel="noopener noreferrer">@' + esc(a.handle) + '</a></b></div>' +
+          '<div class="pfigs"><div><b>' + fmtNum(a.followers) + '</b><span>Followers</span></div><div><b>' + a.perWeek.toFixed(1) + '</b><span>Posts a week</span></div><div><b>' + fmtNum(a.median) + '</b><span>Median views, n = ' + a.n + '</span></div>' +
+          '<div><b>' + a.outliers + ' (' + a.rate + '%)</b><span>3x+ outliers</span></div><div><b class="m">' + avgText(a.avg) + '</b><span>Average multiple</span></div></div><div class="small muted">' + esc(a.why) + '</div></article>';
+      }).join('') + '</div></section>';
+    return h;
+  }
   function viewRadar() {
     var f = S.ui.radarFilters;
     var formats = [];
     D.outliers.forEach(function (o) { if (formats.indexOf(o.format) < 0) { formats.push(o.format); } });
-    var h = pageHead('Outlier Radar', 'An outlier is a post whose views beat that creator\'s own median by a clear multiple.', null, 'radar');
+    var h = pageHead('Outlier Radar', 'An outlier is a post whose views beat that creator\'s own median by a clear multiple.', null, 'radar') + radarSeg();
+    if (radarSetNow() === 'live') { return h + liveRadar(); }
     h += '<div class="sec-label">Studied (' + D.outliers.length + ')</div><div class="filter">' +
       '<div class="filter-g" data-label="Format"><span class="fl">Format</span>' + fchip('format', 'all', 'All') + formats.map(function (x) { return fchip('format', x, x); }).join('') + '</div>' +
       '<div class="filter-g" data-label="Audience"><span class="fl">Audience</span>' + fchip('audience', 'all', 'All') + D.audiences.map(function (a) { return fchip('audience', a.id, a.label); }).join('') + '</div>' +
@@ -1328,7 +1899,7 @@ window.GH_DATA = {
     var aud = curAud(o), inPlan = audInPlan(o, aud);
     return '<div class="angle" data-angle="' + o.id + '">' +
       '<div class="aud-row" role="group" aria-label="Audience">' + D.audiences.map(function (a) {
-        return '<button type="button" data-action="aud" data-id="' + o.id + '" data-v="' + a.id + '" aria-pressed="' + (aud === a.id) + '"' + (aud === a.id ? ' class="on"' : '') + '>' + esc(a.label) + '</button>';
+        return '<button type="button" data-action="aud" data-id="' + o.id + '" data-v="' + a.id + '" aria-pressed="' + (aud === a.id) + '"' + (aud === a.id ? ' class="on"' : '') + '>' + esc(a.label).split(' ').map(function (w) { return '<span class="nb">' + w + '</span>'; }).join(' ') + '</button>';
       }).join('') + '</div>' +
       '<div class="angle-hook">' + esc(o.angles[aud]) + '</div>' +
       '<div class="fine">Education only. No rates, no promises.</div>' +
@@ -1483,16 +2054,159 @@ window.GH_DATA = {
   }
 
   /* ---------- Referral Bridge ---------- */
-  function pMatch(r, tier, type) { return (tier === 'all' || r.tier === tier) && (type === 'all' || r.type === type); }
+  function bridgeTabs() {
+    var t = S.ui.bridgeTab, tabs = [['back', 'What came back'], ['lift', 'Lift to partner niches'], ['fit', 'Partner fit check'], ['partners', 'Partners']];
+    return '<div class="tabs" role="tablist" aria-label="Referral Bridge">' + tabs.map(function (x) {
+      return '<button type="button" role="tab" class="' + (t === x[0] ? 'on' : '') + '" data-action="btab" data-v="' + x[0] + '" aria-selected="' + (t === x[0]) + '">' + esc(x[1]) + '</button>';
+    }).join('') + '</div>';
+  }
   function viewBridge() {
-    var tier = S.ui.bridgeTier, type = S.ui.bridgeType;
-    var h = pageHead('Referral Bridge', 'How authority content turns into partner referrals and booked conversations.', null, 'bridge');
-    h += '<div class="stats">' + stat(D.partners.length, 'Partners', '') + stat(D.partners.filter(function (r) { return r.tier === 'A'; }).length, 'A tier', '') +
-      stat(sum(D.partners, function (r) { return r.loans; }), 'Referred loans, last 12 months', 'Sample') + stat(2, 'Partner assets forwarded', 'Sample') + '</div>';
-    h += '<section class="section" aria-label="Bridge view"><div class="card"><div class="flow">' + D.bridge.steps.map(function (st) {
-      return '<div class="flow-step"><b>' + st.count + '</b><span class="l">' + esc(st.label) + '</span><span class="n">' + esc(st.note) + '</span><span class="chev">' + ic('chevron') + '</span></div>';
-    }).join('') + '</div><div class="flow-cap"><p class="muted small">' + esc(D.bridge.caption) + '</p><p>' + esc(D.bridge.summary) + '</p></div><div style="height:16px"></div></div></section>';
-    h += '<section class="section" aria-label="Partners"><div class="sec-head"><h2>Partners</h2></div><div class="filter">' +
+    var h = pageHead('Referral Bridge', 'How authority content turns into partner referrals and booked conversations.', null, 'bridge') + bridgeTabs();
+    var t = S.ui.bridgeTab;
+    if (t === 'lift') { return h + tabLift(); }
+    if (t === 'fit') { return h + tabFit(); }
+    if (t === 'partners') { return h + tabPartners(); }
+    return h + tabBack();
+  }
+  function sendsTotals() {
+    var sn = D.returns.sends;
+    return { sent: sn.length, forwarded: sn.filter(function (x) { return x.forwarded === 'Forwarded'; }).length, intros: sum(sn, function (x) { return x.intros; }), calls: sum(sn, function (x) { return x.calls; }) };
+  }
+  function givenTotal() { var g = D.returns.given, t = 0; for (var k in g) { t += g[k]; } return t; }
+  function fwdChip(x) { return chip(x.forwarded, x.forwarded === 'Forwarded' ? 'ok' : ''); }
+  function partnerLink(id) { var r = getPartner(id); return '<button type="button" class="linkbtn" data-action="open-partner" data-id="' + id + '">' + esc(r ? r.name : id) + '</button>'; }
+  function tabBack() {
+    var tot = sendsTotals();
+    var h = '<div class="stats five" aria-label="Referral figures">' + stat(D.partners.length, 'Partners', '') +
+      stat(sum(D.partners, function (r) { return r.loans; }), 'Referred loans, last 12 months', 'Sample') +
+      stat('A$' + (sum(D.partners, function (r) { return r.volume; }) / 1000000).toFixed(1) + 'm', 'Referred volume', 'Sample') +
+      stat(tot.intros, 'Introductions from partners, last 30 days', 'Sample') +
+      stat(givenTotal(), 'Clients you sent to partners, last 12 months', 'Sample') + '</div>';
+    h += '<section class="section" aria-label="Two lane bridge"><div class="card lanes">' + D.returns.lanes.map(function (l) {
+      return '<div class="lane" data-lane="' + l.id + '"><div class="lane-t">' + esc(l.title) + '</div><div class="lane-steps">' + l.steps.map(function (st) {
+        return '<div class="flow-step"><b>' + st.count + '</b><span class="l">' + esc(st.label) + '</span><span class="n">' + esc(st.note) + '</span><span class="chev">' + ic('chevron') + '</span></div>';
+      }).join('') + '</div></div>';
+    }).join('') + '<div class="lanes-cap"><p class="lanes-total">' + esc(D.returns.total) + '</p><p class="muted small">' + esc(D.returns.totalNote) + '</p><p class="muted small">' + esc(D.returns.caption) + '</p></div></div></section>';
+    h += '<section class="section" aria-label="Partner sends"><div class="sec-head"><h2>Partner sends</h2></div>';
+    h += '<div class="card table-card sends-tbl"><table class="tbl sends"><thead><tr><th scope="col" style="width:18%">Partner</th><th scope="col" style="width:19%">Asset</th><th scope="col" style="width:9%">Sent</th><th scope="col" style="width:20%">Forwarded</th><th scope="col" class="num" style="width:12%">Introductions</th><th scope="col" class="num" style="width:7%">Calls</th><th scope="col" style="width:15%">Status</th></tr></thead><tbody>' +
+      D.returns.sends.map(function (x) {
+        return '<tr data-send="' + x.partner + '"><td>' + partnerLink(x.partner) + '</td><td><b>' + esc(x.asset) + '</b><div class="small muted">' + esc(x.kind) + '</div></td><td>' + esc(x.sent) + '</td>' +
+          '<td>' + fwdChip(x) + '<div class="small muted">' + esc(x.detail) + '</div></td><td class="num fig">' + x.intros + '</td><td class="num fig">' + x.calls + '</td><td>' + esc(x.status) + '</td></tr>';
+      }).join('') + '</tbody><tfoot><tr class="sends-total"><td>Totals</td><td>' + tot.sent + ' sent</td><td></td><td>' + tot.forwarded + ' forwarded</td><td class="num fig" data-tot="intros">' + tot.intros + '</td><td class="num fig" data-tot="calls">' + tot.calls + '</td><td></td></tr></tfoot></table></div>';
+    h += '<div class="sends-cards">' + D.returns.sends.map(function (x) {
+      return '<article class="card pcard" data-send="' + x.partner + '"><div class="pcard-top"><b>' + partnerLink(x.partner) + '</b>' + fwdChip(x) + '</div>' +
+        '<div><b>' + esc(x.asset) + '</b><div class="small muted">' + esc(x.kind) + ', sent ' + esc(x.sent) + '</div><div class="small muted">' + esc(x.detail) + '</div></div>' +
+        '<div class="pfigs"><div><b>' + x.intros + '</b><span>Introductions</span></div><div><b>' + x.calls + '</b><span>Calls</span></div></div><div class="small">' + esc(x.status) + '</div></article>';
+    }).join('') + '<div class="card pcard sends-total"><b>Totals</b><div class="pfigs"><div><b>' + tot.sent + '</b><span>Sent</span></div><div><b>' + tot.forwarded + '</b><span>Forwarded</span></div><div><b>' + tot.intros + '</b><span>Introductions</span></div><div><b>' + tot.calls + '</b><span>Calls</span></div></div></div></div>';
+    return h + '<p class="fine" style="margin-top:12px">' + esc(D.returns.trackNote) + '</p></section>';
+  }
+  /* ----- Lift ----- */
+  var POSS = { 'Accountant': "Accountants' clients", "Buyers' agent": "Buyers' agents' clients", 'Real estate agent': "Real estate agents' clients", 'Financial planner': "Financial planners' clients", 'Conveyancer': "Conveyancers' clients", 'Property lawyer': "Property lawyers' clients" };
+  function pillarCount(p) { return p.assets.filter(function (id) { return getAsset(id); }).length + S.assets.filter(function (a) { return a.pillar === p.id; }).length; }
+  function liftKey(type, pid) { return type + '|' + pid; }
+  var FIT_TONE = { strong: 'ok', version: 'warn', inhouse: '' };
+  function tabLift() {
+    var N = D.niche, L = D.lift, type = S.ui.liftType, cfg = L.types[type];
+    var h = '<section class="card niche" aria-label="Your niche"><span class="lab">Your niche</span><h2>' + esc(N.core) + '</h2>' +
+      '<div class="chip-row"><span class="small muted">Also serving</span>' + N.also.map(function (x) { return chip(x); }).join('') + '</div><p class="muted" style="margin:0">' + esc(N.line) + '</p>' +
+      '<div class="pillars">' + N.pillars.map(function (p) {
+        return '<div class="pillar" data-pillar-tile="' + p.id + '"><b>' + esc(p.name) + '</b><span class="q">' + esc(p.q) + '</span><span class="pn">' + plural(pillarCount(p), 'piece') + ' in the plan</span></div>';
+      }).join('') + '</div></section>';
+    var cnt3 = { strong: 0, version: 0, inhouse: 0 };
+    N.pillars.forEach(function (p) { cnt3[cfg.rows[p.id].fit] += 1; });
+    var summary = cnt3.strong + ' strong fit' + (cnt3.strong === 1 ? '' : 's') + ', ' + cnt3.version + ' need' + (cnt3.version === 1 ? 's' : '') + ' a partner version, ' + cnt3.inhouse + ' stay' + (cnt3.inhouse === 1 ? 's' : '') + ' in-house';
+    h += '<section class="section" aria-label="Lift into a partner niche"><div class="sec-head"><h2>Lift into a partner niche</h2></div><p class="muted" style="margin:0 0 12px">' + esc(L.intro) + '</p>' +
+      '<div class="chip-row" role="group" aria-label="Partner type">' + D.partnerTypes.map(function (t) {
+        var n = D.partners.filter(function (r) { return r.type === t; }).length;
+        return '<button type="button" class="chip' + (type === t ? ' on' : '') + '" data-action="ltype" data-v="' + esc(t) + '" aria-pressed="' + (type === t) + '">' + esc(t) + ' <span class="ct">' + n + '</span></button>';
+      }).join('') + '</div>' +
+      '<p class="moment">' + ic('calendar') + '<span>' + esc(cfg.moment) + '</span></p>' +
+      '<div class="card lift-card"><div class="lift-sum" data-lift-summary>' + esc(summary) + '</div><div class="lift-sum2">Strong fit means the topic already suits their clients. It still gets its own cut for the partner.</div>' + N.pillars.map(function (p) {
+        var row = cfg.rows[p.id], done = !!S.lifted[liftKey(type, p.id)];
+        var mid = '<div class="lr-m">' + chip(L.fitLabels[row.fit], FIT_TONE[row.fit]) +
+          (row.fit === 'inhouse' ? '<p class="muted small" style="margin:6px 0 0">' + esc(row.why) + '</p>' :
+            '<div class="lr-t">' + esc(row.title) + '</div><div class="small muted">' + esc(row.format) + '</div><p class="muted small" style="margin:4px 0 0">' + esc(row.why) + '</p>') + '</div>';
+        var act = '';
+        if (row.have) {
+          var ha = row.have.asset ? getAsset(row.have.asset) : null;
+          act = '<div class="have"><span class="small">' + esc(row.have.note) + '</span>' + (ha ? '<button type="button" class="linkbtn" data-action="open-asset" data-id="' + ha.id + '">Open asset ' + ha.n + '</button>' : '') + '</div>';
+        } else if (row.fit !== 'inhouse') {
+          act = done ? '<button type="button" class="btn sm" disabled>In the plan</button>' : '<button type="button" class="btn sm" data-action="lift-add" data-id="' + p.id + '" data-v="' + esc(type) + '">' + (row.fit === 'strong' ? 'Add to the plan' : 'Create partner version') + '</button>';
+        }
+        return '<div class="lift-row" data-lift="' + p.id + '"><div class="lr-p"><b>' + esc(p.name) + '</b></div>' + mid + '<div class="lr-a">' + act + '</div></div>';
+      }).join('') + '</div></section>';
+    return h;
+  }
+  /* ----- Fit check ----- */
+  function fitAssets() { return S.assets.filter(function (a) { return D.fit[a.id]; }); }
+  function fitVerdict(a) { var f = D.fit[a.id]; return !f ? null : (openFlag(a) ? 'inhouse' : f.verdict); }
+  function fitFails(a) {
+    var f = D.fit[a.id], out = {};
+    if (openFlag(a)) { out.F2 = f.flagFail || 'Open compliance flag. Nothing goes to a partner until it is fixed.'; }
+    for (var k in (f.fails || {})) { out[k] = f.fails[k]; }
+    return out;
+  }
+  function firstFail(a) { var f = fitFails(a); for (var i = 0; i < D.fitRules.length; i++) { if (f[D.fitRules[i].id]) { return f[D.fitRules[i].id]; } } return ''; }
+  function fitReady(a) { return fitVerdict(a) === 'share' && (a.stage === 'scheduled' || a.stage === 'winner'); }
+  function sentCount(a) { var d = D.fit[a.id]; return d && d.sentAs ? D.returns.sends.filter(function (x) { return x.asset === d.sentAs; }).length : 0; }
+  function pillarOf(a) { return D.niche.pillars.filter(function (p) { return p.assets.indexOf(a.id) >= 0 || a.pillar === p.id; })[0] || null; }
+  function fitChip(v) { return chip(D.fitVerdicts[v], v === 'share' ? 'ok' : (v === 'version' ? 'warn' : '')); }
+  function fitCount(v) { return fitAssets().filter(function (a) { return v === 'all' || fitVerdict(a) === v; }).length; }
+  function tabFit() {
+    var f = S.ui.fitFilter;
+    var h = '<p class="muted" style="margin:0 0 14px">' + esc(D.fitNote) + '</p><div class="chip-row" role="group" aria-label="Verdict" style="margin-bottom:16px">' +
+      [['all', 'All'], ['share', 'Shareable'], ['version', 'Needs a partner version'], ['inhouse', 'Keep in-house']].map(function (x) {
+        return '<button type="button" class="chip' + (f === x[0] ? ' on' : '') + '" data-action="ffilter" data-v="' + x[0] + '" aria-pressed="' + (f === x[0]) + '">' + esc(x[1]) + ' <span class="ct">' + fitCount(x[0]) + '</span></button>';
+      }).join('') + '</div><div class="fit-list">';
+    fitAssets().filter(function (a) { return f === 'all' || fitVerdict(a) === f; }).forEach(function (a) {
+      var v = fitVerdict(a), d = D.fit[a.id];
+      var line = v === 'inhouse' ? '<span class="small muted">' + esc(firstFail(a)) + '</span>' : '<span class="small muted">Suits: ' + esc(d.suits.join(', ')) + '</span>';
+      var ready = v === 'share' ? (fitReady(a) ? '<span class="sl"><span class="dot ok"></span><span>' + (sentCount(a) ? 'Sent to ' + plural(sentCount(a), 'partner') : 'Ready to send') + '</span></span>' : '<span class="small muted">After approval</span>') : '';
+      h += '<article class="card fit-row" data-fit="' + a.id + '"><div class="fr-main" role="button" tabindex="0" data-action="open-fit" data-id="' + a.id + '" aria-label="Open partner fit check: ' + esc(a.title) + '">' + pvWell(a, 'sm') +
+        '<div class="fr-info"><b>' + esc(a.title) + '</b><div class="chip-row">' + stageChip(a.stage) + fitChip(v) + '</div>' + line + '</div></div><div class="fr-side">' + ready + '</div></article>';
+    });
+    return h + '</div>';
+  }
+  function fitPending(a, rid) { return rid === 'F2' && (a.stage === 'planned' || a.stage === 'filmed' || a.stage === 'edit'); }
+  function fitHeadChip(a, fails) {
+    var nf = Object.keys(fails).length, np = D.fitRules.filter(function (r) { return !fails[r.id] && fitPending(a, r.id); }).length;
+    if (nf) { return chip(plural(nf, 'check') + ' failed' + (np ? ', ' + np + ' pending' : ''), 'bad'); }
+    if (np) { return chip((5 - np) + ' pass, ' + np + ' pending', ''); }
+    return chip('All five pass', 'ok');
+  }
+  function drawerFit(a) {
+    var v = fitVerdict(a), d = D.fit[a.id], fails = fitFails(a);
+    var body = '<div class="d-top">' + pvWell(a, 'sm') + '<div class="info"><div class="chips">' + stageChip(a.stage) + fitChip(v) + '</div><div class="small muted">Asset ' + a.n + ', ' + esc(a.audience) + '</div></div></div>' +
+      '<div class="check"><div class="check-h"><span>Partner fit check</span><span>' + fitHeadChip(a, fails) + '</span></div>' +
+      D.fitRules.map(function (r) {
+        var bad = fails[r.id], pend = !bad && fitPending(a, r.id);
+        return '<div class="rrow" data-rule="' + r.id + '"><div class="rrow-top"><span class="chip code">' + esc(r.id) + '</span><span class="name">' + esc(r.name) + '</span>' + (pend ? chip('Pending', '') : chip(bad ? 'Fail' : 'Pass', bad ? 'bad' : 'ok')) + '</div>' +
+          '<div class="what">' + esc(r.checks) + '</div><div class="why">' + esc(bad || (pend ? 'Checked after the edit' : ((d.passNotes && d.passNotes[r.id]) || r.pass))) + '</div></div>';
+      }).join('') + '</div>';
+    if (d.note) { body += '<div class="well">' + esc(d.note) + '</div>'; }
+    if (d.suits.length) { body += '<div><div class="h3-s">Suits</div><div class="chip-row">' + d.suits.map(function (x) { return chip(x); }).join('') + '</div></div>'; }
+    var foot = '';
+    if (fitReady(a)) {
+      if (T.fitPicker === a.id) {
+        var ps = D.partners.filter(function (r) { return d.suits.indexOf(r.type) >= 0; });
+        foot += '<div class="picker"><div class="h3-s" style="margin:0">Choose a partner</div>' + (ps.length ? ps.map(function (r) {
+          return '<button type="button" class="btn" data-action="fit-send" data-id="' + r.id + '" data-k="' + a.id + '">' + esc(r.name) + ', ' + esc(r.type) + '</button>';
+        }).join('') : '<div class="muted small">No partner of a suited type yet.</div>') + '</div>';
+      }
+      foot += '<div class="actions"><button type="button" class="btn primary" data-action="fit-pick" data-id="' + a.id + '">Prepare partner send</button></div>';
+    } else if (openFlag(a)) {
+      foot = '<div class="actions"><button type="button" class="btn" data-action="open-asset" data-id="' + a.id + '">Open the flag</button></div>';
+    } else if (v === 'version') {
+      var lt = d.suits[0], lp = pillarOf(a), lrow = lt && lp ? D.lift.types[lt].rows[lp.id] : null;
+      foot = (lrow && lrow.title ? '<div class="foot-help">Partner version for ' + esc(lt) + ': ' + esc(lrow.title.replace(/:\s*/g, ', ')) + '</div>' : '') +
+        '<div class="actions"><button type="button" class="btn" data-action="fit-lift" data-id="' + a.id + '">Go to Lift</button></div>';
+    } else if (v === 'share') {
+      foot = '<div class="foot-help">Ready to send once it is approved</div>';
+    }
+    return { title: a.title, kicker: 'Partner fit check', body: body, foot: foot };
+  }
+  function tabPartners() {
+    var tier = S.ui.bridgeTier, type = S.ui.bridgeType, h = '<section class="section" aria-label="Partners" style="margin-top:0"><div class="filter">' +
       '<div class="filter-g" data-label="Tier"><span class="fl">Tier</span>' + ['all', 'A', 'B', 'C'].map(function (t) {
         var n = D.partners.filter(function (r) { return pMatch(r, t, type); }).length;
         return '<button type="button" class="chip' + (tier === t ? ' on' : '') + '" data-action="tier" data-v="' + t + '" aria-pressed="' + (tier === t) + '">' + (t === 'all' ? 'All tiers' : t + ' tier') + ' <span class="ct">' + n + '</span></button>';
@@ -1510,6 +2224,7 @@ window.GH_DATA = {
     }
     return h + '</section>';
   }
+  function pMatch(r, tier, type) { return (tier === 'all' || r.tier === tier) && (type === 'all' || r.type === type); }
   function tierChip(t) { return chip(t + ' tier', t === 'A' ? 'ok' : (t === 'B' ? '' : 'line')); }
   function partnerCard(r) {
     var ps = S.partners[r.id];
@@ -1518,7 +2233,8 @@ window.GH_DATA = {
       '<div class="partner-fig"><span class="pf"><b>' + r.loans + '</b> <span>' + (r.loans === 1 ? 'referred loan' : 'referred loans') + '</span></span><span class="pf"><b>' + money(r.volume) + '</b> <span>volume</span></span></div>' +
       '<div class="pline' + (ps.stale ? ' stale' : '') + '">' + (ps.stale ? '<span class="dot warn"></span>' : ic('calendar')) + '<span>Last touchpoint: ' + esc(ps.last) + '</span></div>' +
       '<div class="pline">' + ic('file') + '<span>Shareable: ' + esc(r.asset.title) + ' (' + esc(r.asset.kind) + ')</span></div>' +
-      '<div class="pline">' + ic('forward') + '<span>Next warm nudge: ' + esc(r.nudge) + '</span></div></div>' +
+      '<div class="pline">' + ic('forward') + '<span>Next warm nudge: ' + esc(r.nudge) + '</span></div>' +
+      '<div class="pline two-way">' + ic('bridge') + '<span>Sent to you: ' + plural(r.loans, 'loan') + '. You sent them: ' + plural(D.returns.given[r.id] || 0, 'client') + '</span></div></div>' +
       (ps.nudgeDone ? '<div class="partner-foot">' + chip('Nudge done', 'ok') + '</div>' : '') + '</article>';
   }
 
@@ -1526,19 +2242,23 @@ window.GH_DATA = {
   function viewMore() {
     var h = pageHead('More', 'Demo guide, the rules behind the check, and settings.');
     h += '<div class="more-grid">' +
-      '<section class="card more-card full"><h2>Demo path</h2><ol class="ol">' + D.demoPath.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>' +
+      '<section class="card more-card full"><h2>Demo path</h2><ol class="ol">' + demoSteps().map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>' +
       '<section class="card more-card full"><h2>Who does what</h2><p class="muted" style="margin:0">Your current mode: ' + esc(D.modeCopy[S.mode].label) + '.</p>' + whoTable() + '</section>' +
       '<section class="card more-card"><h2>How the scorecard works</h2><p class="muted" style="margin:0">' + esc(D.verdictRule) + '</p><p class="muted" style="margin:0">' + esc(D.baseline.label) + '</p></section>' +
       '<section class="card more-card full"><h2>Compliance guardrails</h2><table class="rule-tbl"><tbody>' +
       D.rules.map(function (r) { return '<tr><td><span class="chip code">' + esc(r.id) + '</span></td><td>' + esc(r.name) + '</td><td>' + esc(r.checks) + '</td></tr>'; }).join('') +
       '</tbody></table><p class="fine" style="margin:0">' + esc(D.complianceNote) + '</p></section>' +
-      '<section class="card more-card"><h2>Appearance</h2><div class="seg" role="group" aria-label="Appearance"><button type="button" data-action="theme" data-v="light" aria-pressed="' + (S.theme === 'light') + '"' + (S.theme === 'light' ? ' class="on"' : '') + '>' + ic('sun') + 'Light</button><button type="button" data-action="theme" data-v="dark" aria-pressed="' + (S.theme === 'dark') + '"' + (S.theme === 'dark' ? ' class="on"' : '') + '>' + ic('moon') + 'Dark</button></div></section>' +
+      '<section class="card more-card"><h2>Appearance and data</h2><div class="seg" role="group" aria-label="Appearance"><button type="button" data-action="theme" data-v="light" aria-pressed="' + (S.theme === 'light') + '"' + (S.theme === 'light' ? ' class="on"' : '') + '>' + ic('sun') + 'Light</button><button type="button" data-action="theme" data-v="dark" aria-pressed="' + (S.theme === 'dark') + '"' + (S.theme === 'dark' ? ' class="on"' : '') + '>' + ic('moon') + 'Dark</button></div>' +
+      '<div class="live-set"><div><b>Show live accounts from the niche</b><div class="small muted">Turn off to hide real accounts and reels, for example when a guest is one of them.</div></div><div class="seg" role="group" aria-label="Live accounts"><button type="button" data-action="live-set" data-v="on" aria-pressed="' + S.showLive + '"' + (S.showLive ? ' class="on"' : '') + '>On</button><button type="button" data-action="live-set" data-v="off" aria-pressed="' + !S.showLive + '"' + (!S.showLive ? ' class="on"' : '') + '>Off</button></div></div></section>' +
       '<section class="card more-card"><h2>Reset demo</h2><p class="muted" style="margin:0">Clears every change made in this browser and restores the sample plan.</p>' +
       (T.resetAsk ? '<div class="confirm-row"><span>Reset the demo to its starting state?</span><button type="button" class="btn" data-action="reset-yes">Yes, reset</button><button type="button" class="btn ghost" data-action="reset-no">Keep my changes</button></div>' : '<div><button type="button" class="btn" data-action="reset-ask">' + ic('refresh') + 'Reset demo</button></div>') + '</section>' +
-      '<section class="card more-card full"><h2>About this data</h2><p class="muted" style="margin:0">Everything here is sample data for a made-up brokerage. No real broker, creator or partner is shown.</p></section></div>';
+      '<section class="card more-card full"><h2>About this data</h2><p class="muted" style="margin:0">The brokerage, its plan, partners and results are sample data for a made-up business.' + (S.showLive ? ' The accounts and reels under Your niche, live are real public Instagram accounts, shown through Instagram\'s own player.' : '') + '</p></section></div>';
     return h;
   }
 
+  function demoSteps() {
+    return D.demoPath.filter(function (x) { return S.showLive || !/live reel/i.test(x); });
+  }
   function whoTable() {
     var on = S.mode;
     return '<table class="who"><thead><tr><th scope="col">Step</th><th scope="col" class="' + (on === 'dfy' ? 'on' : '') + '">Done-for-you</th><th scope="col" class="' + (on === 'dwy' ? 'on' : '') + '">Done-with-you</th></tr></thead><tbody>' +
@@ -1550,17 +2270,20 @@ window.GH_DATA = {
   function closeBtn() { return '<button type="button" class="icon-btn" data-action="close-drawer" aria-label="Close">' + ic('x') + '</button>'; }
   function drawerAsset(a) {
     var rows = checkRows(a), flagOpen = openFlag(a);
+    var refLive = S.showLive && a.refReel ? D.benchmark.reels.filter(function (r) { return r.id === a.refReel; })[0] : null;
     var src = a.source ? getOutlier(a.source) : null;
-    var body = '<div class="d-top">' + thumbWide(a) + '<div class="info"><div class="chips">' + stageChip(a.stage) + chip(chanLabel(a.channel)) + '</div>' +
+    var body = '<div class="d-top">' + pvWell(a, 'lg') + '<div class="info"><div class="chips">' + stageChip(a.stage) + chip(chanLabel(a.channel)) + '</div>' +
       '<div class="small muted">Asset ' + a.n + ', ' + esc(a.audience) + '</div>' +
-      (src ? '<button type="button" class="linkbtn" data-action="open-spec" data-id="' + src.id + '">From outlier: ' + esc(src.source) + ', ' + esc(src.format) + '</button>' : '<div class="small muted">From the format library</div>') +
-      '</div></div>';
+      (src ? '<button type="button" class="linkbtn" data-action="open-spec" data-id="' + src.id + '">From outlier: ' + esc(src.source) + ', ' + esc(src.format) + '</button>' : (a.refReel && refLive ? '<div class="small muted">From a live reel by ' + esc(refLive.name) + ', @' + esc(refLive.handle) + '</div>' : '<div class="small muted">From the format library</div>')) +
+      '<div class="small muted">' + esc(a.stage === 'winner' ? 'Preview of the posted cut.' : (a.stage === 'scheduled' ? 'Preview of the approved cut.' : D.previewNote)) + '</div></div></div>';
     if (S.mode === 'dwy') { body += '<div class="resp">' + respChips() + '</div>'; }
     var cs = compStatus(a);
     body += '<div class="rows" style="gap:6px"><div class="sl"><span class="dot ' + cs.k + '"></span><span>Compliance: ' + esc(cs.word) + '</span></div><div class="sl"><span class="dot"></span><span>' + esc(preflightLine(a)) + '</span></div>' + (a.preflightNote ? '<div class="small muted" style="padding-left:17px">' + esc(a.preflightNote) + '</div>' : '') +
       (a.carried ? '<div class="sl"><span class="dot"></span><span>' + esc(a.carried) + '</span></div>' : '') +
       (a.revisionNote ? '<div class="caution">Revision: ' + esc(a.revisionNote) + '</div>' : '') +
       (a.approvedOn ? '<div class="sl"><span class="dot ok"></span><span>Approved by Alex Harbour, ' + esc(a.approvedOn) + '</span></div>' : '') + '</div>';
+    var refReel = S.showLive ? (D.benchmark.reels.filter(function (r) { return r.asset === a.id || r.id === a.refReel; })[0] || null) : null;
+    if (refReel) { body += '<div><div class="h3-s">Reference reel, live</div>' + embedHtml(refReel.id, refReel.name) + '<p class="fine" style="margin:8px 0 0">' + esc(D.benchmark.refNote) + '</p></div>'; }
     body += '<div><div class="h3-s">Hook</div><div class="well">' + esc(a.hook) + '</div></div>';
     var cap = esc(a.caption);
     if (flagOpen) {
@@ -1601,9 +2324,6 @@ window.GH_DATA = {
     }
     return { title: a.title, body: body, foot: foot };
   }
-  function thumbWide(a) {
-    return '<div class="thumb-well" style="width:132px;height:216px;flex:none"><div class="thumb-screen"><span class="tf' + (isCode(a.format) ? '' : ' prose') + '">' + esc(a.format) + '</span><span class="tl" style="font-size:13px">' + esc(a.thumb) + '</span><span class="tc">' + esc(chanLabel(a.channel)) + '</span></div></div>';
-  }
   function drawerSpec(o) {
     var sp = o.spec;
     var body = '<div class="chip-row"><span class="chip code">' + esc(o.format) + '</span><span class="chip mult' + (o.multiple >= 5 ? ' ok' : '') + '">' + mult(o.multiple) + ' baseline</span>' + chip(STATUS_LABEL[oStatus(o)], oStatus(o) === 'added' ? 'ok' : '') + '</div>' +
@@ -1616,25 +2336,42 @@ window.GH_DATA = {
       '<div><div class="h3-s">Broker angles</div><ul class="ul">' + D.audiences.map(function (a) { return '<li><b>' + esc(a.label) + ':</b> ' + esc(o.angles[a.id]) + '</li>'; }).join('') + '</ul></div>';
     return { title: o.hook, kicker: 'Spec card', body: body, foot: '' };
   }
+  function kindOf(a) {
+    if (a.channel === 'reel') { return '60 sec reel'; }
+    if (a.channel === 'linkedin') { return 'LinkedIn post'; }
+    if (a.channel === 'email') { return 'client email'; }
+    return a.format;
+  }
+  function partnerAsset(r) {
+    var pa = T.prepared[r.id], a = typeof pa === 'string' ? getAsset(pa) : null;
+    return a ? { title: a.title, kind: kindOf(a) } : r.asset;
+  }
+  function outlineText() { return D.partnerSend.outline.join('\n'); }
   function drawerPartner(r) {
-    var ps = S.partners[r.id];
+    var passet = partnerAsset(r);
+    var ps = S.partners[r.id], sends = D.returns.sends.filter(function (x) { return x.partner === r.id; });
     var body = '<div class="chip-row">' + tierChip(r.tier) + chip(r.type) + chip(r.suburb) + '</div>' +
       '<div class="partner-fig"><span class="pf"><b>' + r.loans + '</b> <span>' + (r.loans === 1 ? 'referred loan' : 'referred loans') + '</span></span><span class="pf"><b>' + money(r.volume) + '</b> <span>volume</span></span></div>' +
       '<div class="pline' + (ps.stale ? ' stale' : '') + '">' + (ps.stale ? '<span class="dot warn"></span>' : ic('calendar')) + '<span>Last touchpoint: ' + esc(ps.last) + '</span></div>' +
       '<div class="pline">' + ic('forward') + '<span>Next warm nudge: ' + esc(r.nudge) + '</span></div>' +
+      '<div class="pline two-way">' + ic('bridge') + '<span>Sent to you: ' + plural(r.loans, 'loan') + '. You sent them: ' + plural(D.returns.given[r.id] || 0, 'client') + '</span></div>' +
+      '<div><div class="h3-s">Sends and returns</div>' + (T.prepared[r.id] ? '<div class="prepared-line"><b>Prepared today:</b> ' + esc(passet.title) + '</div>' : '') + (sends.length ? '<ul class="loanlist sendlist">' + sends.map(function (x) { return '<li><span><b>' + esc(x.asset) + '</b><br><span class="small muted">' + esc(x.sent) + ', ' + esc(x.forwarded === 'Forwarded' ? 'forwarded' : 'not forwarded yet') + ', ' + plural(x.intros, 'introduction') + ', ' + plural(x.calls, 'call') + '</span></span></li>'; }).join('') + '</ul>' : (T.prepared[r.id] ? '' : '<div class="empty slim">No partner assets sent in the last 30 days</div>')) + '</div>' +
       '<div><div class="h3-s">Relationship notes</div><div class="well">' + esc(r.notes) + '</div></div>' +
       '<div><div class="h3-s">Referred loans</div>' + (r.loanList.length ? '<ul class="loanlist">' + r.loanList.map(function (l) { return '<li><span>' + esc(l[0]) + ', ' + esc(l[1]) + '</span><span class="mono">' + money(l[2]) + '</span></li>'; }).join('') + '</ul>' : '<div class="empty slim">No referred loans yet</div>') + '</div>' +
-      '<div><div class="h3-s">Shareable authority asset</div><div class="asset-prev"><div class="thumb-well lg"><div class="thumb-screen"><span class="tf prose">' + esc(r.asset.kind) + '</span><span class="tl" style="font-size:13px">' + esc(r.asset.title) + '</span><span class="tc">Partner asset</span></div></div><div><b>' + esc(r.asset.title) + '</b><div class="small muted">' + esc(r.asset.kind) + '</div></div></div></div>';
-    if (T.prepared[r.id]) {
+      '<div><div class="h3-s">Shareable authority asset</div><div class="asset-prev">' + pvWell({ channel: 'partner', format: passet.kind, title: passet.title }, 'lg') + '<div><b>' + esc(passet.title) + '</b><div class="small muted">' + esc(passet.kind) + '</div></div></div></div>';
+    if (T.prepared[r.id] && S.mode === 'dwy') {
+      body += '<div class="partner-send" data-outline><div class="chip-row"><div class="h3-s" style="margin:0">Note outline</div><span class="chip turn">Your turn</span></div><ul class="ul">' + D.partnerSend.outline.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><div class="fine">' + esc(D.partnerSend.consent) + '</div><div><button type="button" class="btn" data-action="copy" data-id="' + r.id + '">' + ic('copy') + 'Copy outline</button></div></div>';
+    } else if (T.prepared[r.id]) {
       body += '<div class="partner-send"><div class="h3-s" style="margin:0">Drafted note</div><div class="well send-note" data-send>' + esc(sendText(r)) + '</div><div class="fine">' + esc(D.partnerSend.consent) + '</div><div><button type="button" class="btn" data-action="copy" data-id="' + r.id + '">' + ic('copy') + 'Copy note</button></div></div>';
     }
-    var foot = '<div class="actions"><button type="button" class="btn primary" data-action="prepare" data-id="' + r.id + '">Prepare partner send</button>' +
+    var foot = '<div class="actions">' + (T.prepared[r.id] ? '<button type="button" class="btn primary" disabled>Send prepared</button>' : '<button type="button" class="btn primary" data-action="prepare" data-id="' + r.id + '">Prepare partner send</button>') +
       (ps.nudgeDone ? '<button type="button" class="btn" disabled>' + ic('check') + 'Nudge done</button>' : '<button type="button" class="btn" data-action="nudge" data-id="' + r.id + '">Mark nudge done</button>') + '</div>';
     return { title: r.name, kicker: 'Referral partner', body: body, foot: foot };
   }
   function sendText(r) {
     var p = D.partnerSend;
-    function fill(t) { return t.replace('{name}', r.name).replace('{asset}', r.asset.title).replace('{kind}', r.asset.kind); }
+    var pa = partnerAsset(r);
+    function fill(t) { return t.replace('{name}', r.name).replace('{asset}', pa.title).replace('{kind}', pa.kind); }
     return fill(p.greeting) + '\n\n' + fill(p.body) + '\n\n' + fill(p.close) + '\n\n' + p.sign;
   }
   function drawerShoot() {
@@ -1649,6 +2386,7 @@ window.GH_DATA = {
     if (DR.type === 'spec') { return drawerSpec(getOutlier(DR.id)); }
     if (DR.type === 'partner') { return drawerPartner(getPartner(DR.id)); }
     if (DR.type === 'shoot') { return drawerShoot(); }
+    if (DR.type === 'fit') { var fa = getAsset(DR.id); return fa ? drawerFit(fa) : null; }
     return null;
   }
   function renderDrawer() {
@@ -1661,6 +2399,7 @@ window.GH_DATA = {
       '<div class="drawer-body">' + d.body + '</div>' + (d.foot ? '<div class="drawer-foot">' + d.foot + '</div>' : '');
     var nb = $('.drawer-body', el); if (nb) { nb.scrollTop = top; }
     if (key) { refocus(key, el); }
+    pvInit(); embedInit();
   }
   function openDrawer(type, id) {
     var wasOpen = !!DR;
@@ -1687,6 +2426,8 @@ window.GH_DATA = {
     var target = lastFocusKey ? findByKey(lastFocusKey, $('#app')) : null;
     (target || $('#main')).focus({ preventScroll: true });
     lastFocusKey = null;
+    Array.prototype.forEach.call(el.querySelectorAll('iframe'), function (f) { f.parentNode.removeChild(f); });
+    setTimeout(function () { if (!DR) { el.innerHTML = ''; pvInit(); } }, 320);
   }
 
   /* ---------- focus helpers ---------- */
@@ -1732,6 +2473,7 @@ window.GH_DATA = {
     lastView = cur;
     if (DR) { renderDrawer(); }
     if (key) { refocus(key, $('#app')); }
+    pvInit(); embedInit();
   }
   function go(v) {
     if (!VIEWS[v]) { v = 'overview'; }
@@ -1762,10 +2504,10 @@ window.GH_DATA = {
       S.mode = m; save(); render(); toast('Switched to ' + D.modeCopy[m].label + ' view');
     },
     review: function () { S.ui.planStage = reviewCount() > 0 ? 'review' : 'all'; save(); closeDrawer(); go('plan'); },
-    tile: function (t) { go(t.dataset.v); },
+    tile: function (t) { if (t.dataset.v === 'bridge') { S.ui.bridgeTab = 'back'; save(); } go(t.dataset.v); },
     needs: function (t) {
       var kind = t.dataset.k, id = t.dataset.id;
-      if (kind === 'asset') { go('plan'); openDrawer('asset', id); } else { go('bridge'); openDrawer('partner', id); }
+      if (kind === 'asset') { go('plan'); openDrawer('asset', id); } else { S.ui.bridgeTab = 'partners'; save(); go('bridge'); openDrawer('partner', id); }
     },
     'toast-go': function (t) {
       var id = t.dataset.id, stage = t.dataset.k;
@@ -1847,22 +2589,74 @@ window.GH_DATA = {
       if (!q || S.queued[q.id]) { return; }
       var newA = addAsset({
         title: q.title, format: q.format, audience: q.audience, channel: q.channel, thumb: q.thumb,
-        hook: q.title, caption: 'Caption draft comes after the edit.',
+        hook: q.title, caption: 'Caption draft comes after the edit.', shots: D.shots && D.shots[q.id] ? D.shots[q.id].slice() : null,
         beats: { hook: 'Open on the client question that came up most.', proof: 'Answer it the way Alex does in a first meeting.', lesson: 'Say what to ask next, in plain words.', close: 'Invite a question about your own situation.' }
       });
       S.queued[q.id] = true; save(); render();
       toast('Added to Studio Plan as Planned', { label: 'View', view: 'plan', stage: 'planned', id: newA.id });
     },
+    btab: function (t) { S.ui.bridgeTab = t.dataset.v; save(); render(); },
+    ltype: function (t) { S.ui.liftType = t.dataset.v; save(); render(); },
+    'lift-add': function (t) {
+      var type = t.dataset.v, pid = t.dataset.id, key = liftKey(type, pid);
+      var row = D.lift.types[type].rows[pid], pl = D.niche.pillars.filter(function (x) { return x.id === pid; })[0];
+      if (!row || row.fit === 'inhouse' || S.lifted[key]) { return; }
+      var plainTitle = row.title.replace(/:\s*/g, ', ');
+      var title = 'Partner version: ' + plainTitle;
+      var newA = addAsset({
+        title: title, format: row.format, audience: POSS[type] || (type + ' clients'), channel: 'partner', thumb: row.title.split(/\s+/).slice(0, 4).join(' '),
+        hook: plainTitle, caption: 'Caption draft comes after the edit.', pillar: pid,
+        beats: { hook: 'Open on the question this partner\'s clients ask.', proof: 'Show the one example that fits their client base.', lesson: 'Say what to ask or have ready, in plain words.', close: 'Invite a conversation. Introductions only with the client\'s yes.' }
+      });
+      S.lifted[key] = newA.id; save(); render();
+      toast('Added to Studio Plan as Planned', { label: 'View', view: 'plan', stage: 'planned', id: newA.id });
+    },
+    ffilter: function (t) { S.ui.fitFilter = t.dataset.v; save(); render(); },
+    'open-fit': function (t) { T.fitPicker = null; openDrawer('fit', t.dataset.id); },
+    'fit-pick': function (t) { T.fitPicker = T.fitPicker === t.dataset.id ? null : t.dataset.id; renderDrawer(); var b = $('#drawer .picker'); if (b && b.scrollIntoView) { b.scrollIntoView({ block: 'nearest' }); } },
+    'fit-send': function (t) {
+      T.prepared[t.dataset.id] = t.dataset.k || true; T.fitPicker = null; openDrawer('partner', t.dataset.id);
+      var b = $('#drawer .drawer-body'); if (b) { b.scrollTop = b.scrollHeight; }
+    },
+    'fit-lift': function (t) {
+      var d = D.fit[t.dataset.id];
+      S.ui.bridgeTab = 'lift'; if (d && d.suits[0]) { S.ui.liftType = d.suits[0]; }
+      var pl = pillarOf(getAsset(t.dataset.id));
+      save(); closeDrawer(); go('bridge');
+      var row = pl && $('.lift-row[data-lift="' + pl.id + '"]');
+      if (row) {
+        if (row.scrollIntoView) { row.scrollIntoView({ block: 'center' }); }
+        row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 2000);
+      }
+    },
+    rset: function (t) { S.ui.radarSet = t.dataset.v; save(); render(); },
+    bsort: function (t) {
+      var b = S.ui.benchSort, k = t.dataset.v;
+      if (b.key === k) { b.dir = b.dir === 'desc' ? 'asc' : 'desc'; } else { b.key = k; b.dir = 'desc'; }
+      save(); render();
+    },
+    'reel-add': function (t) {
+      var r = D.benchmark.reels.filter(function (x) { return x.id === t.dataset.id; })[0];
+      if (!r || reelInPlan(r)) { return; }
+      var newA = addAsset({
+        title: r.angle, format: 'talking-head-scripted', audience: r.audience, channel: 'reel', source: null, refReel: r.id, thumb: r.angle.split(/\s+/).slice(0, 4).join(' '),
+        hook: r.angle, caption: 'Caption draft comes after the edit.',
+        beats: { hook: 'Open with the question the viewer already has.', proof: 'Give one plain example from client work.', lesson: 'Say what to check or ask, with no rates and no promises.', close: 'Invite a question about their own situation.' }
+      });
+      save(); render();
+      toast('Added to Studio Plan as Planned', { label: 'View', view: 'plan', stage: 'planned', id: newA.id });
+    },
+    'live-set': function (t) { S.showLive = t.dataset.v === 'on'; if (!S.showLive) { S.ui.radarSet = 'nearby'; } save(); render(); },
     tier: function (t) { S.ui.bridgeTier = t.dataset.v; save(); render(); },
     ptype: function (t) { S.ui.bridgeType = t.dataset.v; save(); render(); },
     pclear: function () { S.ui.bridgeTier = 'all'; S.ui.bridgeType = 'all'; save(); render(); },
     'open-partner': function (t) { openDrawer('partner', t.dataset.id); },
     prepare: function (t) { T.prepared[t.dataset.id] = true; renderDrawer(); var b = $('#drawer .drawer-body'); if (b) { b.scrollTop = b.scrollHeight; } },
     copy: function (t) {
-      var txt = sendText(getPartner(t.dataset.id));
+      var txt = S.mode === 'dwy' ? outlineText() : sendText(getPartner(t.dataset.id));
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () { toast('Note copied'); }, function () { toast('Copy not available here'); });
+          navigator.clipboard.writeText(txt).then(function () { toast(S.mode === 'dwy' ? 'Outline copied' : 'Note copied'); }, function () { toast('Copy not available here'); });
         } else { toast('Copy not available here'); }
       } catch (e) { toast('Copy not available here'); }
     },
@@ -1874,7 +2668,7 @@ window.GH_DATA = {
     'reset-ask': function () { T.resetAsk = true; render(); },
     'reset-no': function () { T.resetAsk = false; render(); },
     'reset-yes': function () {
-      clearStore(); S = seed(); T = { angleOpen: null, noteFor: null, note: {}, prepared: {}, reveal: null, resetAsk: false };
+      clearStore(); S = fixState(seed()); T = { angleOpen: null, noteFor: null, note: {}, prepared: {}, reveal: null, resetAsk: false, fitPicker: null };
       closeDrawer(); save(); go('overview'); toast('Demo reset');
     }
   };
@@ -1908,7 +2702,9 @@ window.GH_DATA = {
 
   /* ---------- boot ---------- */
   cur = hashView();
-  render();
+  try { render(); } catch (e) {
+    clearStore(); S = fixState(seed()); T = { angleOpen: null, noteFor: null, note: {}, prepared: {}, reveal: null, resetAsk: false, fitPicker: null }; DR = null; render();
+  }
   window.GH_DEBUG = { state: function () { return S; } };
 })();
 
