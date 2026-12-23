@@ -697,6 +697,16 @@ html{scroll-padding-bottom:16px}
 .main{scroll-padding-bottom:16px}
 .toast{width:max-content}
 
+/* live niche reference on plan cards: Instagram's own player, scaled to the card */
+.pv-well.live,.asset.compact .pv-well.live,.grid-assets .pv-well.live{height:372px}
+.pv-live{position:absolute;left:50%;top:36px;width:150px;height:294px;margin-left:-75px;overflow:hidden;border-radius:10px;pointer-events:none}
+.pv-live .embed{position:absolute;left:0;top:0;width:326px;height:640px;transform:scale(.46);transform-origin:0 0;border-radius:0;background:transparent;opacity:0;transition:opacity .3s}
+.pv-live .embed.loaded{opacity:1;background:#fff;pointer-events:auto}
+.pv-live .embed-fb,.pv-live .embed.fail{display:none}
+.pv-well.live:has(.embed.loaded) .pv{visibility:hidden}
+.pv-live-tag{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:10.5px;line-height:1.25;color:var(--muted);overflow-wrap:anywhere;padding:0 6px}
+.pv-well.live:has(.embed.fail) .pv-live-tag{display:none}
+
 </style>
 </head>
 <body>
@@ -1231,10 +1241,10 @@ window.GH_DATA = {
         angle: "How an offset account works, and the question to ask about your own loan", audience: "First home buyers", asset: "a7" },
       { id: "Dg8oExDhrNg", handle: "tom_hawley_", name: "Tom Hawley", multiple: 9.47, topic: "A low deposit scheme, explained with an opinion",
         works: "A timely policy question in the first line and a clear point of view.", watch: "R8: every figure needs a source. R3: keep it general.",
-        angle: "Using a low deposit scheme? Three questions to ask before you do", audience: "First home buyers" },
+        angle: "Using a low deposit scheme? Three questions to ask before you do", audience: "First home buyers", asset: "a12" },
       { id: "Df37aDSBlQB", handle: "propertywithharley", name: "Harley Giddings", multiple: 5.98, topic: "Reassurance from his own journey",
         works: "Makes people feel seen. Personal and unpolished.", watch: "R3: keep it to your own story, with no advice to the viewer.",
-        angle: "Buying later than your friends? What I tell clients who feel behind", audience: "First home buyers" },
+        angle: "Buying later than your friends? What I tell clients who feel behind", audience: "First home buyers", asset: "a6" },
       { id: "DhEdIiySyj5", handle: "financial.leigh", name: "Leigh Morris", multiple: 2.31, topic: "A stamp duty idea for upsizers and downsizers",
         works: "A polished explainer that frames a policy as a question.", watch: "R8: policy facts need a source. Below 3.0x, so a format reference only.",
         angle: "Upsizing or downsizing? Where stamp duty sits in the numbers, explained simply", audience: "Upsizers", asset: "a8" }
@@ -1600,7 +1610,13 @@ window.GH_DATA = {
       (hasReel ? '<span class="pv-rchip">' + PLAYSVG + 'Reel</span>' : '') + '</div>';
   }
   function pvWell(a, size, noChip) {
-    return '<div class="pv-well' + (size === 'card' ? '' : ' ' + size) + '">' + (size === 'card' && !noChip && a.stage ? stageChip(a.stage) : '') + pvFrame(a, size) + '</div>';
+    var live = size === 'card' && a.channel === 'reel' ? liveRef(a) : null;
+    return '<div class="pv-well' + (size === 'card' ? '' : ' ' + size) + (live ? ' live' : '') + '">' + (size === 'card' && !noChip && a.stage ? stageChip(a.stage) : '') + pvFrame(a, size) +
+      (live ? '<div class="pv-live">' + embedHtml(live.id, live.name) + '</div><span class="pv-live-tag">Live reference: @' + esc(live.handle) + '</span>' : '') + '</div>';
+  }
+  function liveRef(a) {
+    if (!S.showLive) { return null; }
+    return D.benchmark.reels.filter(function (r) { return r.asset === a.id || r.id === a.refReel; })[0] || null;
   }
   function thumb(a) { return pvWell(a, 'card'); }
   function miniThumb(a) { return pvWell(a, 'sm'); }
